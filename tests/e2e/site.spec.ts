@@ -319,13 +319,17 @@ test.describe("filters", () => {
     await open(page, "/filaments");
     const cards = page.getByTestId("product-card");
     await page.locator('[data-filter-type="PETG"]').click();
+    const all = 14;
+    await expect.poll(() => cards.count()).toBeLessThan(all);
     expect(await cards.count()).toBeGreaterThanOrEqual(2);
     for (const text of await cards.allInnerTexts()) expect(text).toContain("PETG");
     await page.locator('[data-filter-type="PETG"]').click();
+    await expect(cards).toHaveCount(all);
     await page.locator('[data-filter-color="purple"]').click();
-    const purple = await cards.count();
-    expect(purple).toBeGreaterThan(0);
-    expect(purple).toBeLessThan(14);
+    // filtered-out cards animate away, so wait for the count to settle
+    await expect.poll(() => cards.count()).toBeLessThan(6);
+    expect(await cards.count()).toBeGreaterThan(0);
+    for (const text of await cards.allInnerTexts()) expect(text).toMatch(/Silk|PLA/);
   });
 
   test("custom gallery: category chips and search", async ({ page }) => {
