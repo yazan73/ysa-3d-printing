@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
@@ -27,11 +27,13 @@ export default function Lightbox({ images, start, onClose }: { images: Img[]; st
     [total],
   );
 
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     const release = lockScroll();
     const previous = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") closeRef.current();
       if (e.key === "ArrowRight") go(isRTL ? -1 : 1);
       if (e.key === "ArrowLeft") go(isRTL ? 1 : -1);
     };
@@ -41,7 +43,7 @@ export default function Lightbox({ images, start, onClose }: { images: Img[]; st
       document.removeEventListener("keydown", onKey);
       previous?.focus?.({ preventScroll: true });
     };
-  }, [go, isRTL, onClose]);
+  }, [go, isRTL]);
 
   const img = images[index];
   // Visual direction of travel (mirrored in RTL)

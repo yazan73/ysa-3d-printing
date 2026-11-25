@@ -41,7 +41,7 @@ export function WhatsAppLink({ message, children, variant = "wa", size = "md", b
       rel="noopener noreferrer"
       className={classes}
       data-wa={kind}
-      data-cursor="order"
+      data-cursor={variant === "bare" ? "none" : "order"}
       aria-label={ariaLabel}
       onClick={() => {
         setOpening(true);

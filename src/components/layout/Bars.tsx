@@ -101,7 +101,7 @@ export function WhatsAppFab() {
       data-testid="wa-fab"
     >
       <span className="relative block">
-        <span className="absolute inset-0 rounded-full bg-wa [animation:pulse-ring_3s_var(--ease-luxe)_infinite]" aria-hidden="true" />
+        <span className="pulse-ring" aria-hidden="true" />
         <WhatsAppLink kind={waMessage ? "product" : "general"} message={waMessage ?? generalMessage(lang, ctx)} variant="bare" icon={false} ariaLabel={t("wa.fab")} className="relative grid h-[52px] w-[52px] place-items-center rounded-full bg-wa text-[#04140a] shadow-glow-wa transition-transform duration-xs hover:scale-105 active:scale-95 md:h-14 md:w-14">
           <Icon name="whatsapp" size={28} />
         </WhatsAppLink>

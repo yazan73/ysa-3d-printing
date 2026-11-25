@@ -22,17 +22,10 @@ export default defineConfig({
   build: {
     target: "es2020",
     cssCodeSplit: false,
-    chunkSizeWarningLimit: 900,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes("node_modules")) {
-            if (id.includes("three") || id.includes("@react-three")) return "three";
-            if (id.includes("gsap") || id.includes("lenis")) return "scroll-engine";
-          }
-        },
-      },
-    },
+    // No manual chunk grouping: Rollup splits by dynamic import, so three.js and
+    // GSAP stay out of the first load. (Grouping by folder name once pulled
+    // shared React code into the three.js chunk and loaded it on every page.)
+    chunkSizeWarningLimit: 1000,
   },
   ssgOptions,
   ssr: { noExternal: ["react-helmet-async"] },

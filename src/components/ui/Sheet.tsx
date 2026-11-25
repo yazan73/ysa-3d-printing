@@ -30,6 +30,10 @@ export function Sheet({ open, onClose, title, subtitle, children, footer, testId
   const wide = useMediaQuery("(min-width: 768px)");
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  // Keep the latest onClose without re-running the open/close effect on every render
+  // (re-running it would lock and unlock scrolling in a loop).
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   const dragControls = useDragControls();
 
   useEffect(() => {
@@ -40,7 +44,7 @@ export function Sheet({ open, onClose, title, subtitle, children, footer, testId
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        closeRef.current();
         return;
       }
       if (e.key !== "Tab" || !panel.current) return;
@@ -63,7 +67,7 @@ export function Sheet({ open, onClose, title, subtitle, children, footer, testId
       document.removeEventListener("keydown", onKey);
       previous?.focus?.({ preventScroll: true });
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (typeof document === "undefined") return null;
 

@@ -188,8 +188,11 @@ export function Cursor() {
       x = e.clientX;
       y = e.clientY;
       const el = (e.target as Element | null)?.closest?.("a,button,[role='button'],[data-cursor],summary,label");
-      const kind = (e.target as Element | null)?.closest?.("[data-cursor]")?.getAttribute("data-cursor") as "view" | "order" | null;
-      targetScale = kind ? 2.9 : el ? 1.7 : 1;
+      const attr = (e.target as Element | null)?.closest?.("[data-cursor]")?.getAttribute("data-cursor");
+      const kind = attr === "view" || attr === "order" ? attr : null;
+      // data-cursor="none": round icon buttons keep a clean edge, the ring steps aside
+      const quiet = attr === "none";
+      targetScale = quiet ? 0.01 : kind ? 2.9 : el ? 1.7 : 1;
       if (label.current) {
         label.current.textContent = kind ? labels.current[kind] : "";
         label.current.style.opacity = kind ? "1" : "0";

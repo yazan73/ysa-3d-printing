@@ -271,7 +271,10 @@ html.anim .hero-fade { animation: fade-up var(--d-lg) var(--ease-luxe) both; ani
   100% { color: rgb(var(--orange-500)); text-shadow: 0 0 34px rgb(var(--orange-500) / 0.45); }
 }
 @keyframes sheen { 0%, 72% { background-position: 160% 0, 0 0; } 100% { background-position: -60% 0, 0 0; } }
-@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.5; } 60%, 100% { transform: scale(1.45); opacity: 0; } }
+/* A thin, quiet ring that breathes out from the WhatsApp button every 3 seconds */
+.pulse-ring { position: absolute; inset: 0; border-radius: 999px; pointer-events: none; box-shadow: inset 0 0 0 1.5px rgb(var(--wa) / 0.7); animation: pulse-ring 3s var(--ease-luxe) infinite; }
+html.reduced .pulse-ring { display: none; }
 @keyframes cue { 0% { transform: translate3d(0, -100%, 0); } 100% { transform: translate3d(0, 56px, 0); } }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }

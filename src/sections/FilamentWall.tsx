@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
@@ -46,15 +46,17 @@ export function SpoolDetail({ pick, onClose, onColor }: { pick: Pick; onClose: (
   const nozzle = product.specs.find((s) => s.label.en === "Print temperature");
   const bed = product.specs.find((s) => s.label.en === "Bed temperature");
 
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     const release = lockScroll();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     document.addEventListener("keydown", onKey);
     return () => {
       release();
       document.removeEventListener("keydown", onKey);
     };
-  }, [onClose]);
+  }, []);
 
   if (!color) return null;
   return (

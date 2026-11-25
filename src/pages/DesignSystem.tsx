@@ -368,7 +368,7 @@ export function Component() {
             <Demo name="Nozzle pulse" spec="pulse ring every 3s">
               {() => (
                 <span className="relative block h-12 w-12">
-                  <span className="absolute inset-0 rounded-full bg-wa [animation:pulse-ring_3s_var(--ease-luxe)_infinite]" />
+                  <span className="pulse-ring" />
                   <span className="relative grid h-12 w-12 place-items-center rounded-full bg-wa text-[#04140a]">
                     <Icon name="whatsapp" size={24} />
                   </span>

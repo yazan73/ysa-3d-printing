@@ -53,7 +53,7 @@ export function Footer({ index }: { index?: string }) {
           <Reveal delay={220} className="mt-10 flex flex-col items-center gap-4">
             <Magnetic>
               <span id="final-wa" className="relative block">
-                <span className="absolute inset-0 rounded-full bg-wa/50 [animation:pulse-ring_3s_var(--ease-luxe)_infinite]" aria-hidden="true" />
+                <span className="pulse-ring" aria-hidden="true" />
                 <WhatsAppLink kind="general" message={generalMessage(lang)} className="relative !min-h-[60px] !px-8 !text-[1.0625rem]">
                   {t("final.wa")}
                 </WhatsAppLink>

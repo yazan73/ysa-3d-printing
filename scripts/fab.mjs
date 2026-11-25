@@ -1,0 +1,11 @@
+import { chromium } from "@playwright/test";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+await page.goto("http://localhost:4173/?nopl", { waitUntil: "networkidle" });
+await page.waitForTimeout(2500);
+const fab = page.getByTestId("wa-fab");
+const box = await fab.boundingBox();
+await page.mouse.move(box.x + box.width - 28, box.y + box.height - 28);
+await page.waitForTimeout(700);
+await page.screenshot({ path: "shots/fab.png", clip: { x: Math.max(0, box.x - 60), y: box.y - 60, width: 420, height: 200 } });
+await browser.close();
