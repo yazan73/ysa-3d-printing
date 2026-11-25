@@ -1,0 +1,72 @@
+/* ==========================================================================
+   YSA design tokens. Colours are stored as "R G B" so Tailwind can add alpha.
+   Hex values are noted next to each one. Change a colour here and it changes
+   everywhere.
+   ========================================================================== */
+:root {
+  /* Surfaces */
+  --bg-950: 5 8 15;        /* #05080F deepest background */
+  --bg-900: 7 11 20;       /* #070B14 page */
+  --bg-800: 13 20 34;      /* #0D1422 section / card */
+  --bg-700: 21 32 51;      /* #152033 elevated */
+  --line: rgba(94, 234, 255, 0.1); /* hairlines / grid */
+
+  /* Brand */
+  --teal-400: 46 230 214;  /* #2EE6D6 primary */
+  --cyan-500: 22 184 232;  /* #16B8E8 gradient mid */
+  --blue-600: 37 99 235;   /* #2563EB gradient end */
+  --orange-500: 255 122 26;/* #FF7A1A accent: the hot nozzle. Max 5% of a screen */
+  --orange-300: 255 178 122;/* #FFB27A warm glow */
+
+  /* Text */
+  --text-100: 242 246 250; /* #F2F6FA headings */
+  --text-300: 169 182 200; /* #A9B6C8 body */
+  --text-500: 129 144 166; /* #8190A6 muted (lifted from #6B7A90 to pass WCAG AA on cards) */
+
+  --wa: 37 211 102;        /* #25D366 WhatsApp only */
+
+  --grad-brand: linear-gradient(120deg, #2ee6d6, #16b8e8 45%, #2563eb);
+
+  /* Type */
+  --font-display: "Space Grotesk", "Alexandria", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-calli: "Aref Ruqaa", "Amiri", "Alexandria", serif;
+
+  --fs-display: clamp(2.75rem, 1.6rem + 5.6vw, 6rem);    /* 44 → 96 */
+  --fs-h1: clamp(2.125rem, 1.45rem + 3.2vw, 4rem);       /* 34 → 64 */
+  --fs-h2: clamp(1.625rem, 1.22rem + 1.95vw, 2.75rem);   /* 26 → 44 */
+  --fs-h3: clamp(1.25rem, 1.07rem + 0.87vw, 1.75rem);    /* 20 → 28 */
+  --fs-body: clamp(1rem, 0.955rem + 0.22vw, 1.125rem);   /* 16 → 18 */
+  --fs-caption: 0.8125rem;                               /* 13 */
+  --lh-shift: 0;            /* Arabic adds 0.15, see :lang(ar) below */
+
+  /* Layout */
+  --gutter: 20px;
+  --section: 96px;
+  --header-h: 60px;
+  --bar-h: 64px;            /* mobile sticky bottom bar */
+
+  /* Motion */
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snappy: cubic-bezier(0.32, 0.72, 0, 1);
+  --d-xs: 0.2s;
+  --d-sm: 0.35s;
+  --d-md: 0.6s;
+  --d-lg: 0.9s;
+  --d-xl: 1.4s;
+}
+
+:lang(ar) { --lh-shift: 0.15; }
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --section: 128px; --header-h: 72px; }
+}
+@media (min-width: 1024px) {
+  :root { --gutter: 48px; --section: 160px; }
+}
+
+/* Direction helpers for transforms (logical properties do not cover transform-origin) */
+:root { --origin-start: left; --origin-end: right; --dir: 1; }
+[dir="rtl"] { --origin-start: right; --origin-end: left; --dir: -1; }

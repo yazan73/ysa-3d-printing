@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070B14" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/brand/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Runs before first paint: decides motion tier and whether to play the preloader.
+      (function () {
+        var d = document.documentElement, n = navigator, c = d.classList;
+        var reduced = false, lite = false;
+        try { reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+        try {
+          var conn = n.connection || {};
+          lite = !!conn.saveData || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4);
+        } catch (e) {}
+        c.add(reduced ? "reduced" : "anim");
+        if (lite) c.add("lite");
+        var seen = false;
+        try { seen = sessionStorage.getItem("ysa:pl") === "1"; sessionStorage.setItem("ysa:pl", "1"); } catch (e) {}
+        if (!reduced && !seen && !/[?&]nopl\b/.test(location.search)) {
+          c.add("pl-run");
+          var t0 = performance.now();
+          (function tick() {
+            var el = document.querySelector(".pl-count");
+            var p = Math.min(1, (performance.now() - t0 - 40) / 820);
+            if (el) el.textContent = Math.max(0, Math.round(p * 100)) + "%";
+            if (p < 1) requestAnimationFrame(tick);
+          })();
+        }
+      })();
+    </script>
+    <noscript><style>.pl{display:none!important}</style></noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

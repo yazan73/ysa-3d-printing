@@ -1,0 +1,224 @@
+{
+ "custom/tea/tea-01": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:30_Tasses_30_jours_3D_Printing_C%C3%A9ramique_%C3%A9maill%C3%A9e,_impression_3D_Bernat_Cuni,_2011_(2).jpg",
+  "author": "Sam.Donvil Artwork: Bernat Cuni",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "custom/tea/tea-02": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:CreativeTools.se_-_PackshotCreator_-_3D_printed_colourful_Utah_teapots_(4325048799).jpg",
+  "author": "Creative Tools from Halmstad, Sweden",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "custom/tea/tea-03": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_press_-_printed_object.jpg",
+  "author": "Elekes Andor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "custom/tea/tea-04": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D_PRINTED_MONKEY_CUP.jpg",
+  "author": "Sumanbargavr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "custom/tea/tea-05": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D-printable_coffee_table_(coaster).jpg",
+  "author": "Creative Tools",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "custom/characters/characters-01": {
+  "sourceUrl": "https://unsplash.com/photos/3d-printed-fox-figurine-on-wood-LSTfutSL1Ig",
+  "author": "Xander Sauviller",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/characters/characters-02": {
+  "sourceUrl": "https://unsplash.com/photos/green-3d-printed-dragon-figurine-guoOCKMSZNA",
+  "author": "Xander Sauviller",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/characters/characters-03": {
+  "sourceUrl": "https://unsplash.com/photos/3d-printed-sheep-figurine-DITzb_XnY8Q",
+  "author": "Xander Sauviller",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/characters/characters-04": {
+  "sourceUrl": "https://unsplash.com/photos/penguin-figurine-with-orange-feet-9l7xP5eDbmk",
+  "author": "Xander Sauviller",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/characters/characters-05": {
+  "sourceUrl": "https://unsplash.com/photos/a-golden-3d-printed-dragon-is-shown-GQFBYgK21UQ",
+  "author": "Snapmaker 3D Printer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/characters/characters-06": {
+  "sourceUrl": "https://unsplash.com/photos/a-black-and-white-chess-set-on-a-table-OqPZc-OVcPs",
+  "author": "Snapmaker 3D Printer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/characters/characters-07": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:CreativeTools.se_-_PackshotCreator_-_3D_printed_dragon_model.jpg",
+  "author": "Creative Tools",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "custom/characters/characters-08": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Octopus!_(5841817489).jpg",
+  "author": "syvwlch",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "custom/gifts/gifts-01": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D_printed_flower_pots.jpg",
+  "author": "Aaaatu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "custom/gifts/gifts-02": {
+  "sourceUrl": "https://unsplash.com/photos/a-table-with-a-cactus-and-a-white-vase-on-it-dgvD77juPZ8",
+  "author": "EProjets Lab",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gifts/gifts-03": {
+  "sourceUrl": "https://unsplash.com/photos/colorful-dragon-shaped-keychains-hanging-on-display-QB3-E0GEBIw",
+  "author": "Mavi Atlas",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gifts/gifts-04": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D_Printed_Vase.jpg",
+  "author": "D Eaketts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "custom/gifts/gifts-05": {
+  "sourceUrl": "https://unsplash.com/photos/a-decorative-lamp-illuminates-in-a-dark-room-pgegshOgpvA",
+  "author": "Alexey Demidov",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gifts/gifts-06": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange_3D-printed_vase_with_wilted_flower.jpg",
+  "author": "GrinningIodize",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "custom/home/home-01": {
+  "sourceUrl": "https://unsplash.com/photos/a-plastic-object-with-a-yellow-plastic-object-next-to-it-ICfKwi-47tE",
+  "author": "Snapmaker 3D Printer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/home/home-02": {
+  "sourceUrl": "https://unsplash.com/photos/desk-with-white-pegboard-book-and-organizer-holding-scissors-hVrVp7_UcqA",
+  "author": "Snapmaker 3D Printer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/home/home-03": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gridfinity_drawer_and_bin.jpg",
+  "author": "Sandstein",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "custom/home/home-04": {
+  "sourceUrl": "https://unsplash.com/photos/a-black-3d-printed-tray-with-hexagon-cutouts-TIVVmIivBCw",
+  "author": "Avneet Singh",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/home/home-05": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D_printed_table_leg_tip.jpg",
+  "author": "Frank Markesteijn",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "custom/home/home-06": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Universal_stand-alone_filament_spool_holder_(Fully_3D-printable)_v05.jpg",
+  "author": "Creative Tools",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "custom/home/home-07": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D_printed_tape_dispenser_cores.jpg",
+  "author": "Frank Markesteijn",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "custom/hero/hero-01": {
+  "sourceUrl": "https://unsplash.com/photos/a-purple-vase-sitting-on-top-of-a-gray-floor-C165O0AD8Ec",
+  "author": "David Clode",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/hero/hero-02": {
+  "sourceUrl": "https://unsplash.com/photos/a-glowing-ribbed-lamp-illuminates-the-darkness-xsM1cG3XRRQ",
+  "author": "Alexey Demidov",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/hero/hero-03": {
+  "sourceUrl": "https://unsplash.com/photos/white-and-gray-diamond-on-black-surface-pikP0UyB7I0",
+  "author": "Karl Hörnfeldt",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gallery/gallery-01": {
+  "sourceUrl": "https://unsplash.com/photos/a-close-up-of-a-machine-with-a-black-background-drTIJgAc58w",
+  "author": "Christian Englmeier",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gallery/gallery-02": {
+  "sourceUrl": "https://unsplash.com/photos/3d-printer-creating-a-red-object-with-yellow-filament-W_SYA5yU9p8",
+  "author": "Jakub Żerdzicki",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gallery/gallery-03": {
+  "sourceUrl": "https://unsplash.com/photos/a-close-up-of-a-3d-printer-machine-FED1QYdR1qI",
+  "author": "Jakub Żerdzicki",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gallery/gallery-04": {
+  "sourceUrl": "https://unsplash.com/photos/a-3d-printer-is-manufacturing-orange-plastic-parts-DAebxanbCaA",
+  "author": "Jakub Żerdzicki",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gallery/gallery-05": {
+  "sourceUrl": "https://unsplash.com/photos/a-close-up-of-a-machine-with-a-blue-light-on-it-NMCABEhN0RE",
+  "author": "Osman Talha Dikyar",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license"
+ },
+ "custom/gallery/gallery-06": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:3D_printer_nozzle_extruding_plastic_(15425519178).jpg",
+  "author": "David Elliott from UK",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "custom/gallery/gallery-07": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triple_Gear.jpg",
+  "author": "Saul Schleimer and Henry Segerman",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "custom/gallery/gallery-08": {
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:-3DBenchy_3D-printed_in_two_colours_-_3DBenchy.com_v1_(19697371260).jpg",
+  "author": "3DBenchy",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ }
+}

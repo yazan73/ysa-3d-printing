@@ -1,0 +1,285 @@
+[
+  {
+    "brand": "Bambu Lab",
+    "name": "PLA Basic",
+    "material": "PLA",
+    "productUrl": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "nozzleTemp": "190 - 230 °C",
+    "bedTemp": "35 - 45 °C",
+    "colors": [
+      { "name": "Jade White", "hex": "#FFFFFF", "hexSource": "official" },
+      { "name": "Black", "hex": "#000000", "hexSource": "official" },
+      { "name": "Gray", "hex": "#8E9089", "hexSource": "official" },
+      { "name": "Red", "hex": "#C12E1F", "hexSource": "official" },
+      { "name": "Orange", "hex": "#FF6A13", "hexSource": "official" },
+      { "name": "Yellow", "hex": "#F4EE2A", "hexSource": "official" },
+      { "name": "Bambu Green", "hex": "#00AE42", "hexSource": "official" },
+      { "name": "Blue", "hex": "#0A2989", "hexSource": "official" }
+    ],
+    "notes": "Temperatures from the official 'Bambu Filament Technical Data Sheet V3.0 - PLA Basic' (Recommended Printing Settings), linked from the product page: https://store.bblcdn.com/s1/default/58b85d0f3db94878854a28fdb8a0006e/Bambu_PLA_Basic_Technical_Data_Sheet.pdf . Hex values from the official 'Bambu Lab Filament Hex Code Table - PLA Basic' PDF linked from the product page (30 colours in total): https://store.bblcdn.com/s7/default/1084369ef84345bbaa5d704a492954e0/Bambu_PLA_Basic_Hex_Code.pdf"
+  },
+  {
+    "brand": "Bambu Lab",
+    "name": "PLA Matte",
+    "material": "Matte PLA",
+    "productUrl": "https://us.store.bambulab.com/products/pla-matte",
+    "nozzleTemp": "190 - 230 °C",
+    "bedTemp": "35 - 45 °C",
+    "colors": [
+      { "name": "Ivory White", "hex": "#FFFFFF", "hexSource": "official" },
+      { "name": "Charcoal", "hex": "#000000", "hexSource": "official" },
+      { "name": "Ash Gray", "hex": "#9B9EA0", "hexSource": "official" },
+      { "name": "Scarlet Red", "hex": "#DE4343", "hexSource": "official" },
+      { "name": "Mandarin Orange", "hex": "#F99963", "hexSource": "official" },
+      { "name": "Lemon Yellow", "hex": "#F7D959", "hexSource": "official" },
+      { "name": "Grass Green", "hex": "#61C680", "hexSource": "official" },
+      { "name": "Marine Blue", "hex": "#0078BF", "hexSource": "official" }
+    ],
+    "notes": "Temperatures from the official PLA Matte Technical Data Sheet V3.0 (Recommended Printing Settings): https://store.bblcdn.com/s7/default/5b061f2feeac4ba88f355a33248bbda7/Bambu_PLA_Matte_Technical_Data_Sheet.pdf . Hex values from the official 'Filament Hex Code Table - PLA Matte' PDF linked from the product page (25 colours in total): https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Bambu_PLA_Matte_Hex_Code.pdf?v=1745547424"
+  },
+  {
+    "brand": "Bambu Lab",
+    "name": "PLA Silk+",
+    "material": "Silk PLA",
+    "productUrl": "https://us.store.bambulab.com/products/pla-silk-upgrade",
+    "nozzleTemp": "210 - 240 °C",
+    "bedTemp": "35 - 45 °C",
+    "colors": [
+      { "name": "White", "hex": "#FFFFFF", "hexSource": "official" },
+      { "name": "Silver", "hex": "#C8C8C8", "hexSource": "official" },
+      { "name": "Gold", "hex": "#F4A925", "hexSource": "official" },
+      { "name": "Candy Red", "hex": "#D02727", "hexSource": "official" },
+      { "name": "Candy Green", "hex": "#018814", "hexSource": "official" },
+      { "name": "Blue", "hex": "#008BDA", "hexSource": "official" },
+      { "name": "Purple", "hex": "#8671CB", "hexSource": "official" },
+      { "name": "Titan Gray", "hex": "#5F6367", "hexSource": "official" }
+    ],
+    "notes": "The current Bambu silk line on the official store is 'PLA Silk+'. Temperatures from the official PLA Silk+ Technical Data Sheet V1.0: https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Bambu_PLA_Silk__Technical_Data_Sheet.pdf?v=1733472353 . Hex values from the official 'Filament Hex Code Table - PLA Silk+' PDF (13 colours in total): https://store.bblcdn.com/s7/default/8aaeedf46e504db4afa2fc13cfbfae0a/PLA_Silk_Upgrade_Hex_Code_Table.pdf"
+  },
+  {
+    "brand": "Bambu Lab",
+    "name": "PETG HF",
+    "material": "PETG",
+    "productUrl": "https://us.store.bambulab.com/products/petg-hf",
+    "nozzleTemp": "230 - 260 °C",
+    "bedTemp": "65 - 75 °C",
+    "colors": [
+      { "name": "White", "hex": "#FFFFFF", "hexSource": "official" },
+      { "name": "Black", "hex": "#000000", "hexSource": "official" },
+      { "name": "Gray", "hex": "#ADB1B2", "hexSource": "official" },
+      { "name": "Red", "hex": "#EB3A3A", "hexSource": "official" },
+      { "name": "Orange", "hex": "#F75403", "hexSource": "official" },
+      { "name": "Yellow", "hex": "#FFD00B", "hexSource": "official" },
+      { "name": "Green", "hex": "#00AE42", "hexSource": "official" },
+      { "name": "Blue", "hex": "#002E96", "hexSource": "official" }
+    ],
+    "notes": "Temperatures from the official PETG HF Technical Data Sheet V1.0 linked from the product page as 'Filament TDS': https://store.bblcdn.com/3a230e260a3a47c2b0db0156e07eef91.pdf . Hex values from the official 'Filament Hex Code Table - PETG HF' PDF (14 colours in total): https://store.bblcdn.com/s7/default/f9b2b5ac54aa4aabaf2d725e6a830045/PETG_HF_Hex_Code_Table.pdf"
+  },
+  {
+    "brand": "Bambu Lab",
+    "name": "TPU for AMS",
+    "material": "TPU",
+    "productUrl": "https://us.store.bambulab.com/products/tpu-for-ams",
+    "nozzleTemp": "220 - 240 °C",
+    "bedTemp": "30 - 35 °C",
+    "colors": [
+      { "name": "White", "hex": "#FFFFFF", "hexSource": "official" },
+      { "name": "Black", "hex": "#000000", "hexSource": "official" },
+      { "name": "Gray", "hex": "#939393", "hexSource": "official" },
+      { "name": "Red", "hex": "#ED0000", "hexSource": "official" },
+      { "name": "Yellow", "hex": "#F9EF41", "hexSource": "official" },
+      { "name": "Neon Green", "hex": "#90FF1A", "hexSource": "official" },
+      { "name": "Blue", "hex": "#5898DD", "hexSource": "official" }
+    ],
+    "notes": "Temperatures from the official TPU for AMS Technical Data Sheet V1.0 linked from the product page as 'Filament TDS': https://store.bblcdn.com/s5/default/0a98353dce6d486ca848b21d2b19a207.pdf . Hex values from the official 'Filament Hex Code Table - TPU for AMS' PDF (all 7 colours listed here): https://store.bblcdn.com/s7/default/ac3ca83e470c4e39873463ae1f8ac7bb/TPU_for_AMS_Hex_Code_Table.pdf . Bambu also sells 'TPU 95A HF' (https://us.store.bambulab.com/products/tpu-95a-hf), not researched in detail."
+  },
+  {
+    "brand": "Bambu Lab",
+    "name": "ABS",
+    "material": "ABS",
+    "productUrl": "https://us.store.bambulab.com/products/abs-filament",
+    "nozzleTemp": "240 - 270 °C",
+    "bedTemp": "80 - 100 °C",
+    "colors": [
+      { "name": "White", "hex": "#FFFFFF", "hexSource": "official" },
+      { "name": "Black", "hex": "#000000", "hexSource": "official" },
+      { "name": "Silver", "hex": "#87909A", "hexSource": "official" },
+      { "name": "Red", "hex": "#D32941", "hexSource": "official" },
+      { "name": "Orange", "hex": "#FF6A13", "hexSource": "official" },
+      { "name": "Tangerine Yellow", "hex": "#FFC72C", "hexSource": "official" },
+      { "name": "Bambu Green", "hex": "#00AE42", "hexSource": "official" },
+      { "name": "Blue", "hex": "#0A2CA5", "hexSource": "official" }
+    ],
+    "notes": "Temperatures from the official ABS Technical Data Sheet V3.0: https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf . Hex values from the official 'Filament Hex Code Table - ABS' PDF (12 colours in total): https://store.bblcdn.com/s7/default/a7d9f82d874c453cbbc1bb0efb82dd42/Bambu_ABS_Hex_Code_(1).pdf . The product page recommends an enclosed printer."
+  },
+  {
+    "brand": "Bambu Lab",
+    "name": "ASA",
+    "material": "ASA",
+    "productUrl": "https://us.store.bambulab.com/products/asa-filament",
+    "nozzleTemp": "240 - 270 °C",
+    "bedTemp": "80 - 100 °C",
+    "colors": [
+      { "name": "White", "hex": "#FFFAF2", "hexSource": "official" },
+      { "name": "Gray", "hex": "#8A949E", "hexSource": "official" },
+      { "name": "Red", "hex": "#E02928", "hexSource": "official" },
+      { "name": "Green", "hex": "#00A6A0", "hexSource": "official" },
+      { "name": "Blue", "hex": "#2140B4", "hexSource": "official" },
+      { "name": "Black", "hex": "#000000", "hexSource": "official" }
+    ],
+    "notes": "Temperatures from the official ASA Technical Data Sheet linked from the product page as 'Filament TDS' (https://store.bblcdn.com/ad7b08230c164e72856cffbe06bb7dc9.pdf). CAVEAT: this PDF's text was extracted by a script with digits split apart ('2 4 0 - 2 7 0 ° C', '80 - 100 ° C') rather than read as a rendered page, so re-check the two ranges against the PDF before publishing. Hex values from the official 'Filament Hex Code Table - ASA' PDF (all 6 colours listed here): https://store.bblcdn.com/s7/default/8b59c35ced5c4b848affd97e0664e12c/ASA_Hex_Code_Table.pdf . The product page recommends an enclosed printer."
+  },
+  {
+    "brand": "Polymaker",
+    "name": "Panchroma™ Matte PLA",
+    "material": "Matte PLA",
+    "productUrl": "https://shop.polymaker.com/products/matte-pla",
+    "nozzleTemp": "190 - 230 °C",
+    "bedTemp": "25 - 60 °C",
+    "colors": [
+      { "name": "Matte Charcoal Black", "hex": "#2F2E30", "hexSource": "official" },
+      { "name": "Matte Cotton White", "hex": "#F4EFEB", "hexSource": "official" },
+      { "name": "Matte Fossil Grey", "hex": "#8A8C94", "hexSource": "official" },
+      { "name": "Matte Lava Red", "hex": "#ED2F2E", "hexSource": "official" },
+      { "name": "Matte Sunrise Orange", "hex": "#F88B17", "hexSource": "official" },
+      { "name": "Matte Savannah Yellow", "hex": "#F3C432", "hexSource": "official" },
+      { "name": "Matte Forest Green", "hex": "#60AD70", "hexSource": "official" },
+      { "name": "Matte Sapphire Blue", "hex": "#0163A6", "hexSource": "official" }
+    ],
+    "notes": "RENAMED LINE: the official product description says 'Previously known as PolyTerra PLA, Panchroma™ Matte features the same great color selection and print quality'. Temperatures from the official Polymaker wiki page https://wiki.polymaker.com/polymaker-products/polymaker-filaments/panchroma-tm/panchroma-tm-matte-pla ('Nozzle temperature 190 – 230 (℃)', 'Build plate temperature 25 - 60 (˚C)'). Hex values from Polymaker's official table https://wiki.polymaker.com/polymaker-products/more-about-our-products/hex-codes-and-transmission-distances . Product name and colour list from the official store catalogue feed; the product page HTML itself returned HTTP 429 to automated requests (us.polymaker.com redirects to shop.polymaker.com)."
+  },
+  {
+    "brand": "Polymaker",
+    "name": "Panchroma™ Silk PLA",
+    "material": "Silk PLA",
+    "productUrl": "https://shop.polymaker.com/products/silk-pla",
+    "nozzleTemp": "190 - 230 °C",
+    "bedTemp": "25 - 60 °C",
+    "colors": [
+      { "name": "Silk Gold", "hex": "#C49449", "hexSource": "official" },
+      { "name": "Silk Silver", "hex": "#BCC2C8", "hexSource": "official" },
+      { "name": "Silk Bronze", "hex": "#AF6B4C", "hexSource": "official" },
+      { "name": "Silk Red", "hex": "#C1443F", "hexSource": "official" },
+      { "name": "Silk Blue", "hex": "#4999C9", "hexSource": "official" },
+      { "name": "Silk Green", "hex": "#55B687", "hexSource": "official" },
+      { "name": "Silk Purple", "hex": "#786BB0", "hexSource": "official" },
+      { "name": "Silk White", "hex": "#DFE4E4", "hexSource": "official" }
+    ],
+    "notes": "Temperatures from the official Polymaker wiki page https://wiki.polymaker.com/polymaker-products/polymaker-filaments/panchroma-tm/panchroma-tm-silk-pla . Hex values from Polymaker's official hex table (see Panchroma Matte entry). The product exists in the official store catalogue feed as 'Panchroma™ Silk PLA' (handle silk-pla); the product page HTML was not viewable (HTTP 429), so the colour names are taken from the official hex table, not checked against current stock."
+  },
+  {
+    "brand": "Polymaker",
+    "name": "Polymaker™ PETG",
+    "material": "PETG",
+    "productUrl": "https://shop.polymaker.com/products/petg",
+    "nozzleTemp": "240 - 260 °C",
+    "bedTemp": "60 - 70 °C",
+    "colors": [
+      { "name": "White", "hex": "#F8FAF8", "hexSource": "official" },
+      { "name": "Grey", "hex": "#A7AEB2", "hexSource": "official" },
+      { "name": "Dark Grey", "hex": "#363D40", "hexSource": "official" },
+      { "name": "Red", "hex": "#C23320", "hexSource": "official" },
+      { "name": "Orange", "hex": "#DC7C40", "hexSource": "official" },
+      { "name": "Yellow", "hex": "#FBE95C", "hexSource": "official" },
+      { "name": "Green", "hex": "#38B837", "hexSource": "official" },
+      { "name": "Blue", "hex": "#1B3B99", "hexSource": "official" }
+    ],
+    "notes": "REPLACES PolyLite PETG: the official product description says 'Polylite PETG will be discontinued and replaced by the faster, stronger and easier to print successor, Polymaker PETG'. Temperatures stated both in the official product description ('Recommended printing temperature is 240-260 °C. Bed temperature should be set between 60-70 °C.') and on the official wiki page https://wiki.polymaker.com/polymaker-products/polymaker-filaments/prime-materials/petg/polymaker-tm-petg-new . Hex values are the 'Polymaker PETG' rows of Polymaker's official hex table. Black is sold but I did not find a 'Polymaker PETG Black' hex row in that table, so it is omitted."
+  },
+  {
+    "brand": "Polymaker",
+    "name": "Polymaker™ ASA",
+    "material": "ASA",
+    "productUrl": "https://shop.polymaker.com/products/asa",
+    "nozzleTemp": "230 - 260 °C",
+    "bedTemp": "75 - 95 °C",
+    "colors": [
+      { "name": "Black", "hex": "#17161A", "hexSource": "official" },
+      { "name": "White", "hex": "#DBD7D6", "hexSource": "official" },
+      { "name": "Grey", "hex": "#8D8E92", "hexSource": "official" },
+      { "name": "Red", "hex": "#D82B1C", "hexSource": "official" },
+      { "name": "Orange", "hex": "#F37716", "hexSource": "official" },
+      { "name": "Yellow", "hex": "#EEC000", "hexSource": "official" },
+      { "name": "Green", "hex": "#2E784D", "hexSource": "official" },
+      { "name": "Blue", "hex": "#003576", "hexSource": "official" }
+    ],
+    "notes": "RENAMED LINE: the official product description says 'PolyLite ASA is now Polymaker ASA. You may still receive the old packaging as we transition.' Temperatures from the official wiki page https://wiki.polymaker.com/polymaker-products/polymaker-filaments/prime-materials/abs-and-asa/polymaker-tm-asa ('Nozzle temperature 230 – 260 (℃)', 'Build plate temperature 75 – 95 (˚C)'); the page says it can print on any enclosed printer. Hex values from Polymaker's official hex table."
+  },
+  {
+    "brand": "Polymaker",
+    "name": "PolyFlex™ TPU95",
+    "material": "TPU",
+    "productUrl": "https://shop.polymaker.com/products/polyflex-tpu95",
+    "nozzleTemp": "210 - 230 °C",
+    "bedTemp": "25 - 60 °C",
+    "colors": [
+      { "name": "Black", "hex": "#16161A", "hexSource": "official" },
+      { "name": "White", "hex": "#F0EBE8", "hexSource": "official" },
+      { "name": "Grey", "hex": "#80837C", "hexSource": "official" },
+      { "name": "Red", "hex": "#F3442B", "hexSource": "official" },
+      { "name": "Orange", "hex": "#F57517", "hexSource": "official" },
+      { "name": "Yellow", "hex": "#EDA900", "hexSource": "official" },
+      { "name": "Blue", "hex": "#338CC7", "hexSource": "official" },
+      { "name": "Polymaker Teal", "hex": "#5FB5AC", "hexSource": "official" }
+    ],
+    "notes": "Temperatures from the official wiki page https://wiki.polymaker.com/polymaker-products/polymaker-filaments/prime-materials/flexible-tpu/polyflex-tm-tpu95 . Hex values from Polymaker's official hex table. Listed in the official store catalogue feed (handle polyflex-tpu95); the product page HTML was not viewable (HTTP 429), so current colour availability was not checked."
+  },
+  {
+    "brand": "Elegoo",
+    "name": "PLA Plus",
+    "material": "PLA+",
+    "productUrl": "https://us.elegoo.com/products/elegoo-pla-plus-3d-printer-filament-1-75mm-colored-1kg",
+    "nozzleTemp": null,
+    "bedTemp": null,
+    "colors": [
+      { "name": "Black", "hex": "#252222", "hexSource": "sampled-from-official-swatch" },
+      { "name": "White", "hex": "#F4F4F4", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Red", "hex": "#ED4534", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Orange", "hex": "#FD9337", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Yellow", "hex": "#FDEE01", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Neon Green", "hex": "#25EF68", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Sky Blue", "hex": "#33DAF9", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Dark Blue", "hex": "#2632AB", "hexSource": "sampled-from-official-swatch" }
+    ],
+    "notes": "Official product title is 'PLA Plus' (27 colours). Name and colour names from the official store catalogue feed (us.elegoo.com/products.json); the product page HTML returned HTTP 429 to automated requests. Elegoo publishes no hex codes. HEX CAVEAT: each hex is the median colour of a small patch of the wound filament in Elegoo's official per-colour variant photo (e.g. https://cdn.shopify.com/s/files/1/0684/4792/8423/files/PLA_Plus-1KG_Red.jpg), i.e. a rendered spool photo with lighting, not a flat colour chip; treat as approximate. Nozzle and bed temperatures are not stated in the official description text, so they are null."
+  },
+  {
+    "brand": "Elegoo",
+    "name": "Rapid PETG",
+    "material": "PETG",
+    "productUrl": "https://us.elegoo.com/products/rapid-petg-filament-1-75mm-colored-1kg",
+    "nozzleTemp": null,
+    "bedTemp": null,
+    "colors": [
+      { "name": "Black", "hex": "#242424", "hexSource": "sampled-from-official-swatch" },
+      { "name": "White", "hex": "#FAFAFA", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Grey", "hex": "#BFBFC0", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Red", "hex": "#F6554A", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Orange", "hex": "#FBAC4D", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Yellow", "hex": "#FEF262", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Green", "hex": "#0FBF75", "hexSource": "sampled-from-official-swatch" },
+      { "name": "Blue", "hex": "#3259D9", "hexSource": "sampled-from-official-swatch" }
+    ],
+    "notes": "Official product title is 'Rapid PETG' (25 colours). Same sourcing and the same HEX CAVEAT as Elegoo PLA Plus: values are sampled from Elegoo's official per-colour variant spool photos (e.g. https://cdn.shopify.com/s/files/1/0684/4792/8423/files/RAPIDPETG1KGRed.jpg) and are approximate. Nozzle and bed temperatures are not stated in the official description text, so they are null."
+  },
+  {
+    "brand": "Creality",
+    "name": "Hyper Series PLA 3D Printing Filament 1kg",
+    "material": "PLA",
+    "productUrl": "https://store.creality.com/products/hyper-series-pla-3d-printing-filament-1kg",
+    "nozzleTemp": null,
+    "bedTemp": null,
+    "colors": [],
+    "notes": "INCOMPLETE: product name and URL verified on the official Creality store. Official colour option names on the page are: Black, Blue, Brown, Gold, Green, Grey, Orange, Peach Fuzz, Purple, Red, Skin, Very Peri, Viva Magenta, White, Yellow. Creality publishes no hex codes and I could not isolate a per-colour swatch image in the page data, so per the brief no colours are listed (no hex was guessed). Nozzle and bed temperatures do not appear in the page text, so they are null. The page warns that paper-spool filament is not recommended for CFS multi-colour units and points to the RFID version: https://store.creality.com/products/hyper-pla-rfid-3d-printing-filament-1kg"
+  },
+  {
+    "brand": "Creality",
+    "name": "CR PETG 3D Printing Filament 1kg",
+    "material": "PETG",
+    "productUrl": "https://store.creality.com/products/cr-petg-3d-printing-filament-1kg",
+    "nozzleTemp": null,
+    "bedTemp": null,
+    "colors": [],
+    "notes": "INCOMPLETE: page title on the official Creality store is 'Spool-Free CR PETG 3D Printing Filament 1kg'; confirm the exact on-page product heading before publishing. Official colour option names on the page are: Army Green, Beige, Black, Blue, Brown, Green, Grey, Magenta, Orange, Pink, Purple, Red, Technology Blue, Transparent, Transparent Blue, Transparent Green, Transparent Wine Red, White, Yellow. No official hex codes and no usable per-colour swatch found, so no colours are listed. Temperatures do not appear in the page text, so they are null."
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "slug": "bambu-a1-mini",
+    "brand": "Bambu Lab",
+    "model": "Bambu Lab A1 mini",
+    "tech": "FDM",
+    "productUrl": "https://us.store.bambulab.com/products/a1-mini",
+    "specs": {
+      "buildVolume": "180 x 180 x 180 mm",
+      "maxSpeed": "500 mm/s",
+      "maxAcceleration": "10000 mm/s²",
+      "multiColor": "Yes, with AMS lite (A1 mini Combo version)",
+      "frame": null,
+      "maxNozzleTemp": "300 °C",
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/bambu-a1-mini.png",
+    "imageUrl": "https://store.bblcdn.com/s7/default/a7e052a0cc0e4edfbdc1e952658bf3f5/Group48089.png",
+    "substitutedFor": null,
+    "notes": "Specs from the 'A1 mini Tech Specs' table on the official Bambu Lab US store page (bambulab.com itself returned a Cloudflare 403 to automated requests, so the official store subdomain was used). Page wording: 'Max Speed of Tool Head 500mm/s', 'Max Acceleration of Tool Head 10000mm/s²', 'Max Hot End Temperature 300 °C'. Frame type is not stated in words on this page (the page only says it prints materials 'that don't require an enclosure'), so frame is left null; the photo shows an open-frame machine. Page also notes other AMS units need the AMS HUB accessory. Image 3200x3200 PNG, printer alone on a plain pale background."
+  },
+  {
+    "slug": "bambu-a1",
+    "brand": "Bambu Lab",
+    "model": "Bambu Lab A1",
+    "tech": "FDM",
+    "productUrl": "https://us.store.bambulab.com/products/a1",
+    "specs": {
+      "buildVolume": "256 x 256 x 256 mm",
+      "maxSpeed": "500 mm/s",
+      "maxAcceleration": "10000 mm/s²",
+      "multiColor": "Yes, with AMS lite (A1 Combo version); one AMS lite, maximum 4 colours",
+      "frame": "Open frame",
+      "maxNozzleTemp": "300 °C",
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/bambu-a1.png",
+    "imageUrl": "https://store.bblcdn.com/s7/default/4ba6711c8f9f4029a1e24de021e42b40/A1.png",
+    "substitutedFor": null,
+    "notes": "Specs from the tech-spec table on the official Bambu Lab US store page. Frame: page FAQ refers to 'the A1's open-frame design'. Multi-colour: page FAQ states 'The A1 can only support one AMS lite, which means it can print with a maximum of 4 colors'. Image 1600x1600 PNG on white."
+  },
+  {
+    "slug": "bambu-p1s",
+    "brand": "Bambu Lab",
+    "model": "Bambu Lab P1S",
+    "tech": "FDM",
+    "productUrl": "https://us.store.bambulab.com/products/p1s",
+    "specs": {
+      "buildVolume": "256 x 256 x 256 mm",
+      "maxSpeed": "500 mm/s",
+      "maxAcceleration": "20 m/s² (20000 mm/s²)",
+      "multiColor": "Yes, with AMS (combo sold as 'P1S AMS 2 Pro Combo'); up to 16 colours with 4 AMS units",
+      "frame": "Enclosed (Plastic & Glass)",
+      "maxNozzleTemp": "300 °C",
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/bambu-p1s.jpg",
+    "imageUrl": "https://store.bblcdn.com/s7/default/258894d33635479292946c77752dbdf1/P1S-compressed.jpg",
+    "substitutedFor": null,
+    "notes": "Specs from the 'Parameters Comparison' (P1P vs P1S) table on the official Bambu Lab US store page; the build-volume cell carries an asterisk on the page (footnote not captured). Acceleration is printed as '20 m/s²'. IMAGE CAVEAT: every large P1S-only image on the official store currently has a promotional badge baked in. The saved file (2400x2400) has a green 'FREE SHIPPING' badge in the top-left corner, clear of the printer, so it needs cropping before use. A clean transparent official image exists but is only 320x320: https://store.bblcdn.com/s7/default/74584c85a31b4242833b7e065e76dd25/1_3_1.png"
+  },
+  {
+    "slug": "bambu-x2d",
+    "brand": "Bambu Lab",
+    "model": "Bambu Lab X2D",
+    "tech": "FDM",
+    "productUrl": "https://us.store.bambulab.com/products/x2d",
+    "specs": {
+      "buildVolume": "256 x 256 x 260 mm",
+      "maxSpeed": "1000 mm/s (main nozzle)",
+      "maxAcceleration": "20000 mm/s² (main nozzle)",
+      "multiColor": "Yes, dual-nozzle system with AMS 2 Pro (combo version); up to 25 colours",
+      "frame": "Enclosed, actively heated chamber (up to 65 °C)",
+      "maxNozzleTemp": "300 °C",
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/bambu-x2d.jpg",
+    "imageUrl": "https://store.bblcdn.com/s7/default/40dfe73491624a24bad7f8466be06d38/1-new.jpg",
+    "substitutedFor": "Bambu Lab X1-Carbon",
+    "notes": "SUBSTITUTION: https://us.store.bambulab.com/products/x1-carbon now redirects to the printer collection page and the X1-Carbon is no longer in the store's printer listing. The official X2D page FAQ states: 'X2D is X1C's next chapter. It adds a dual-nozzle system for up to 25-color printing, an actively heated chamber (up to 65 °C)...'. Speed/acceleration from the page FAQ: 'When printing with the main nozzle, the maximum movement speed is 1000 mm/s and the maximum acceleration is 20,000 mm/s²'. Build volume and nozzle temperature from the page feature list ('256 × 256 × 260 mm³ Print Volume', '300 °C Nozzle & 65 °C Active Chamber Heating'). The word 'enclosed' is not used literally on the page; the frame value is based on the stated actively heated chamber. The store page has no full spec table (it links to bambulab.com/compare, which blocked automated access)."
+  },
+  {
+    "slug": "creality-ender-3-v3-se",
+    "brand": "Creality",
+    "model": "Ender-3 V3 SE",
+    "tech": "FDM",
+    "productUrl": "https://www.creality.com/products/creality-ender-3-v3-se",
+    "specs": {
+      "buildVolume": null,
+      "maxSpeed": "250 mm/s",
+      "maxAcceleration": "2500 mm/s²",
+      "multiColor": null,
+      "frame": null,
+      "maxNozzleTemp": null,
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/creality-ender-3-v3-se.png",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/Ender-3_V3_SE_03_d34494e6-bda2-4c37-831d-43310eee5762.png",
+    "substitutedFor": null,
+    "notes": "GAPS: build volume, max nozzle temperature and frame type could NOT be found as text on either official page (creality.com product page or https://store.creality.com/products/ender-3-v3-se-3d-printer); they are probably only in images or in the JavaScript-rendered compare tool, so they are left null rather than filled from memory. Verified wording on creality.com: 'Max Printing Speed: 250mm/s*; Max Acceleration: 2500mm/s²*'. Image is the official store main image (og:image), 1600x1600 transparent PNG; it shows the printer with a filament spool and a blue printed model on the bed."
+  },
+  {
+    "slug": "creality-ender-3-v3",
+    "brand": "Creality",
+    "model": "Ender-3 V3",
+    "tech": "FDM",
+    "productUrl": "https://www.creality.com/products/creality-ender-3-v3",
+    "specs": {
+      "buildVolume": "220 x 220 x 250 mm",
+      "maxSpeed": "600 mm/s",
+      "maxAcceleration": "20000 mm/s²",
+      "multiColor": null,
+      "frame": null,
+      "maxNozzleTemp": "300 °C",
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/creality-ender-3-v3.png",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/Ender-3_V3.png",
+    "substitutedFor": null,
+    "notes": "Specs from the 'Specifications' table on creality.com: 'Build Volume 220*220*250mm', 'Printing Speed ≤600mm/s', 'Acceleration ≤20000mm/s²', 'Nozzle Temperature ≤300°C', 'Heatbed Temperature ≤110°C'. The page adds 'The typical printing speed is 300mm/s'. Frame type and multi-colour support are not stated on the page. Official store page (titled 'Ender-3 V3 CoreXZ 3D Printer'): https://store.creality.com/products/ender-3-v3-corexz-3d-printer. Image is the official store main image, 1600x1600 transparent PNG; it shows a filament spool and a printed model on the bed."
+  },
+  {
+    "slug": "creality-k1c",
+    "brand": "Creality",
+    "model": "K1C",
+    "tech": "FDM",
+    "productUrl": "https://www.creality.com/products/k1c-carbon-3d-printer",
+    "specs": {
+      "buildVolume": "220 x 220 x 250 mm",
+      "maxSpeed": "600 mm/s",
+      "maxAcceleration": "20000 mm/s²",
+      "multiColor": "Optional, via the 'K1 Series CFS Upgrade Accessory Kit For Multicolor Printing' (CFS = Creality Filament System)",
+      "frame": "Enclosed",
+      "maxNozzleTemp": "300 °C",
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/creality-k1c.png",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/K1C_1_2.png",
+    "substitutedFor": null,
+    "notes": "Specs from creality.com spec table: 'Build Volume: 220*220*250mm', 'Printing Speed: ≤600mm/s', 'Acceleration: ≤20000mm/s²', 'Nozzle Temperature: ≤300℃', 'Heatbed Temperature: ≤100℃'. Frame: page section 'Enclosed Design' and 'Acrylic sides & lid with a glass door form a stylish thermal enclosure'. Multi-colour is not built in; the page only advertises the CFS upgrade kit, and the store page says the 'K1C 2025 ... is also set to unlock multi-color printing with the new CFS'. Official store page: https://store.creality.com/products/k1c-3d-printer (its regular K1C variant showed 'Sold Out' when checked). Image 1600x1600 transparent PNG."
+  },
+  {
+    "slug": "creality-k1-max",
+    "brand": "Creality",
+    "model": "K1 Max",
+    "tech": "FDM",
+    "productUrl": "https://www.creality.com/products/creality-k1-max-3d-printer",
+    "specs": {
+      "buildVolume": "300 x 300 x 300 mm",
+      "maxSpeed": "600 mm/s",
+      "maxAcceleration": "20000 mm/s²",
+      "multiColor": null,
+      "frame": null,
+      "maxNozzleTemp": "300 °C",
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/creality-k1-max.png",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/k1MAX-01-01.png",
+    "substitutedFor": null,
+    "notes": "Verified wording on creality.com: 'K1 Max reaches 600mm/s* in only 0.03s based on 20000mm/s² acceleration', 'The typical speed is 300mm/s', 'K1 Max boasts a 300x300x300mm large build volume', and hotend 'working well in up to 300℃' (this is the only nozzle-temperature statement found; no spec table was present in the page text). Frame is left null because the page text does not literally say 'enclosed' (it mentions a 'build chamber' and built-in air filters, and the photo shows an enclosed machine). Multi-colour support is not stated on the K1 Max page. The official store lists it as 'K1 Max 2025 AI Fast 3D Printer': https://store.creality.com/products/k1-max-3d-printer. Image 1600x1600 transparent PNG."
+  },
+  {
+    "slug": "elegoo-neptune-4-pro",
+    "brand": "Elegoo",
+    "model": "Neptune 4 Pro",
+    "tech": "FDM",
+    "productUrl": "https://us.elegoo.com/products/elegoo-neptune-4-pro-fdm-3d-printer",
+    "specs": {
+      "buildVolume": "225 x 225 x 265 mm",
+      "maxSpeed": "500 mm/s (recommended 250 mm/s)",
+      "maxAcceleration": null,
+      "multiColor": null,
+      "frame": null,
+      "maxNozzleTemp": "300 °C",
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/elegoo-neptune-4-pro.jpg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0684/4792/8423/files/Neptune-4-Pro-1_2.jpg?v=1787636517",
+    "substitutedFor": null,
+    "notes": "Still listed and in stock on the official Elegoo US store. The product page HTML returned HTTP 429 to automated requests, so specs come from the official product description served by the store's own catalogue feed (us.elegoo.com/products.json): 'Up to 500mm/s Printing Speed ... 300℃ High-temp Nozzle ... 225x225x265mm³ /8.85x8.85x10.43 Inch Printing Size' and 'up to 500mm/s (recommended 250mm/s)'. Max acceleration, frame type and multi-colour support are not stated there, so they are null. Image is 1024x1024 (the largest clean printer-only shot in the official gallery), on white."
+  },
+  {
+    "slug": "elegoo-saturn-4-ultra-16k",
+    "brand": "Elegoo",
+    "model": "Saturn 4 Ultra 16K",
+    "tech": "Resin",
+    "productUrl": "https://us.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer",
+    "specs": {
+      "buildVolume": "211.68 x 118.37 x 220 mm",
+      "maxSpeed": "150 mm/h",
+      "maxAcceleration": null,
+      "multiColor": null,
+      "frame": null,
+      "maxNozzleTemp": null,
+      "screen": "10-inch 16K Mono LCD, 15120 x 6230",
+      "xyResolution": "14 x 19 μm"
+    },
+    "imageFile": "printers/elegoo-saturn-4-ultra-16k.jpg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0684/4792/8423/files/471b564f8f0ca7b2b1c0b43f6998d000.jpg?v=1793271460",
+    "substitutedFor": null,
+    "notes": "Chosen as the current Saturn resin printer (listed and in stock on the official Elegoo US store; Saturn 4, Saturn 4 Ultra and Saturn 3 Ultra are also still listed). Verified wording on the official page: '10-inch 16K Mono LCD', '15120 × 6230 Resolution', '14 × 19 μm XY Resolution', '211.68 × 118.37 × 220 mm Build Volume', '150 mm/h Max Speed' (footnoted 'Under general parameter settings'). Image 1024x1024, printer alone on white; the first gallery image was skipped because it has a Black Friday price badge."
+  },
+  {
+    "slug": "anycubic-kobra-4",
+    "brand": "Anycubic",
+    "model": "Anycubic Kobra 4",
+    "tech": "FDM",
+    "productUrl": "https://store.anycubic.com/products/kobra-4-3d-printer",
+    "specs": {
+      "buildVolume": "260 x 260 x 260 mm",
+      "maxSpeed": null,
+      "maxAcceleration": null,
+      "multiColor": "Yes, as Kobra 4 Combo: standard 4-colour printing, up to 8-colour printing (8-colour variant is sold as 'Kobra 4 Combo + ACE 2 Pro')",
+      "frame": null,
+      "maxNozzleTemp": null,
+      "screen": null,
+      "xyResolution": null
+    },
+    "imageFile": "printers/anycubic-kobra-4.jpg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0245/5519/2380/files/K4_e1aa4e34-f02c-4b83-80b8-611023ad8a56.jpg?v=1780454214",
+    "substitutedFor": "Anycubic Kobra 3",
+    "notes": "SUBSTITUTION, PARTLY UNVERIFIED: the Kobra 3 does not appear anywhere in the official Anycubic store catalogue feed (store.anycubic.com/products.json, 327 products), not even under 'End Of Life'; only 'Kobra 3 Max V2' remains from that family. The store's current mainstream Kobra is the 'Anycubic Kobra 4' / 'Anycubic Kobra 4 Combo' (both in stock), so it was used as the successor. This is my inference from the catalogue; I found no official sentence calling the Kobra 4 the Kobra 3's successor. LIMITED SPECS: the store product pages returned HTTP 429 to every automated request, and the catalogue feed has an empty description, so the only verified facts come from text printed on the official gallery images: '260*260*260mm³ Build Volume' (Kobra 4 listing) and 'Standard 4-Color Printing, Up to 8-Color Printing' (Kobra 4 Combo listing, https://store.anycubic.com/products/kobra-4-combo-3d-printer). Max speed, acceleration, nozzle temperature and frame type are NOT verified and are null; check the product page in a browser. Image 1500x1500 on white; it shows a blue printed model on the bed."
+  },
+  {
+    "slug": "anycubic-photon-mono-m7",
+    "brand": "Anycubic",
+    "model": "Anycubic Photon Mono M7",
+    "tech": "Resin",
+    "productUrl": "https://store.anycubic.com/products/photon-mono-m7",
+    "specs": {
+      "buildVolume": "223 x 126 x 230 mm",
+      "maxSpeed": "150 mm/h (shown with Anycubic High Speed Resin)",
+      "maxAcceleration": null,
+      "multiColor": null,
+      "frame": null,
+      "maxNozzleTemp": null,
+      "screen": "10.1-inch 14K, 13312 x 5120",
+      "xyResolution": "16.8 x 24.8 μm"
+    },
+    "imageFile": "printers/anycubic-photon-mono-m7.jpg",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0245/5519/2380/files/PhotonMonoM7_8.jpg?v=1760525699",
+    "substitutedFor": null,
+    "notes": "Chosen as the current Photon Mono resin printer: listed as in stock in the official store catalogue feed (Photon Mono 4 Ultra, M7 Pro and M7 Max are also listed; the plain Photon Mono, Mono 2, M5 and M5s are marked 'End Of Life'). The store product page returned HTTP 429 to automated requests, so specs come from two other official sources. (1) Official Anycubic wiki, https://wiki.anycubic.com/en/resin-3d-printer/photon-mono-m7 : '10.1-inch 14K high-resolution exposure screen, with a resolution of up to 13312*5120 ... the pixel size is only 16.8*24.8 microns'. (2) Text printed on the official store gallery images: '223*126*230mm Print Space', '13312*5120 Resolution', '16.8*24.8μm Pixel Size', 'Max 150mm/h' (under 'Anycubic High Speed Resin', versus 'Max 90mm/h' for standard resin). The image-text values were read by eye from the gallery infographics. Image 1500x1500 on a light background; it shows a grey printed dragon model next to the printer."
+  }
+]

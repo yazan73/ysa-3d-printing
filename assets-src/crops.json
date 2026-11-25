@@ -1,0 +1,15 @@
+{
+  "custom/tea/tea-02": {
+    "bottom": 0.17
+  },
+  "custom/gallery/gallery-06": {
+    "bottom": 0.09
+  },
+  "custom/gallery/gallery-08": {
+    "bottom": 0.1
+  },
+  "custom/characters/characters-06": {
+    "right": 0.12,
+    "bottom": 0.1
+  }
+}
