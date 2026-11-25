@@ -108,7 +108,8 @@ function IdeaFx({ scope }: FxProps) {
       swap(tl, 2, 3, 3);
       tl.to([q(".idea-print"), q(".idea-wire"), q(".idea-sketch"), q(".idea-count")], { opacity: 0, duration: 0.3 }, 3)
         .to(q(".idea-photo"), { opacity: 1, duration: 0.4 }, 3.04)
-        .fromTo(q(".idea-sheen"), { opacity: 0, xPercent: -70 }, { opacity: 1, xPercent: 70, duration: 0.55 }, 3.3)
+        .set(q(".idea-sheen"), { opacity: 1 }, 3.3)
+        .fromTo(q(".idea-sheen"), { backgroundPosition: "150% 0" }, { backgroundPosition: "-50% 0", duration: 0.55 }, 3.3)
         .to(q(".idea-sheen"), { opacity: 0, duration: 0.1 }, 3.85)
         .to(ticks[3], { scaleX: 1, duration: 1 }, 3)
         .to({}, { duration: 0.2 }, 4);

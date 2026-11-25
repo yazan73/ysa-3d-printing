@@ -468,6 +468,16 @@
   ],
   "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAQAwCdASoOABIAPxl2slCspySisAgBkCMJZQCdMoAEdIgA/u8JeqDLuHk2dW1e08+AAA=="
  },
+ "hero/vase": {
+  "w": 1600,
+  "h": 1600,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "lqip": "data:image/webp;base64,UklGRiYBAABXRUJQVlA4WAoAAAAQAAAADQAADQAAQUxQSI0AAAANgBjJtmlr9n22beSfkG3745z9cYOIiAkA8EfCvO6fuCe7VZkOT24SbXcZDO76T9QTTcn5akQBvGHPW0PmYQDReMl5acFu7qLglPI3Szmy3ygQKIaellzmsflE1B8Wq4Qi9vYp8P3G78N84xNU3qtHNifHY8griprFxGY4OVlcL73Bk0DD62Z3g6UmfAAAVlA4IHIAAADwAQCdASoOAA4ABABsJbACdADmVZi8DoAA/KaRR58IA/hXnFLX4968/ze1ZI1bLupuVAmpz1irMum7Zr0MiqDBkxZ7kGnteVul1rWacHHmx3+oP2uKHdxbsSJl735IRp3qMW8//R0uqCm3lXhdM+Cv4AA="
+ },
  "printers/anycubic-kobra-4": {
   "w": 960,
   "h": 960,
@@ -513,7 +523,7 @@
    960,
    1600
   ],
-  "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoOAA4ABABsJaQAAp3LXMmcg0AA/u3gvDPDsOuWOGtwnECbTuXu83wQzMU+CjAW+3NAAAAA"
+  "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoOAA4ABABsJaQAAuN1AY0AAAD+8ItcmujZ8nrOmUb773sWmNneQ4B2SzPpPn3TGxkAAA=="
  },
  "printers/bambu-x2d": {
   "w": 960,

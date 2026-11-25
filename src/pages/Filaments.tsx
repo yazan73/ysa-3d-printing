@@ -1,3 +1,6 @@
+import { Shop } from "./Shop";
+
 export function Component() {
-  return <div className="shell pt-32">Filaments</div>;
+  return <Shop kind="filament" />;
 }
+Component.displayName = "Filaments";

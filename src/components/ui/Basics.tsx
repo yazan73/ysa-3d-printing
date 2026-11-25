@@ -28,9 +28,9 @@ export function btn(variant: "primary" | "glass" | "ghost" | "wa" = "primary", s
 /* ---------- Code badge (mono, always left-to-right) ---------- */
 export function CodeBadge({ code, className }: { code: string; className?: string }) {
   return (
-    <bdi dir="ltr" className={cx("code-badge", className)}>
-      {code}
-    </bdi>
+    <span className={cx("code-badge", className)}>
+      <bdi dir="ltr">{code}</bdi>
+    </span>
   );
 }
 

@@ -1,4 +1,4 @@
-import { Fragment, lazy, Suspense, useEffect, useState, type CSSProperties } from "react";
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useT } from "@/i18n";
 import { useTier } from "@/lib/device";
 import { cx } from "@/lib/reveal";
@@ -19,6 +19,8 @@ function HeroObject() {
   const tier = useTier();
   const [ready, setReady] = useState(false);
   const [mount3d, setMount3d] = useState(false);
+  const [active, setActive] = useState(true);
+  const box = useRef<HTMLDivElement>(null);
   const capture = typeof window !== "undefined" && /[?&]capture\b/.test(window.location.search);
 
   useEffect(() => {
@@ -28,16 +30,34 @@ function HeroObject() {
     return () => window.clearTimeout(id);
   }, [tier, capture]);
 
+  // Pause the 3D scene while the hero is off screen or the tab is hidden.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !mount3d) return;
+    let visible = true;
+    const sync = () => setActive(visible && !document.hidden);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      sync();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [mount3d]);
+
   return (
-    <div className="relative mx-auto aspect-square w-[min(74vw,46svh)] md:w-[min(46vw,62svh)] lg:w-full lg:max-w-[560px]">
+    <div ref={box} className="relative mx-auto aspect-square w-[min(58vw,30svh)] md:w-[min(46vw,50svh)] lg:w-full lg:max-w-[560px]">
       <span className="absolute inset-x-[14%] bottom-[5%] h-[9%] rounded-[50%] bg-teal-400/20 blur-xl" aria-hidden="true" />
       <span className="absolute inset-x-[22%] bottom-[8%] h-[3%] rounded-[50%] border border-teal-400/30" aria-hidden="true" />
-      <Picture img={heroPoster} priority fit="contain" sizes="(min-width: 1024px) 560px, 74vw" className={cx("absolute inset-0 h-full w-full transition-opacity duration-lg", ready && "opacity-0")} />
+      <Picture img={heroPoster} priority fit="contain" sizes="(min-width: 1024px) 560px, 58vw" className={cx("absolute inset-0 h-full w-full transition-opacity duration-lg", ready && "opacity-0")} />
       {mount3d && (
         <ErrorBoundary fallback={null}>
           <Suspense fallback={null}>
             <div className={cx("absolute inset-0 transition-opacity duration-lg", ready ? "opacity-100" : "opacity-0")}>
-              <HeroScene onReady={() => setReady(true)} capture={capture} />
+              <HeroScene onReady={() => setReady(true)} capture={capture} active={active} />
             </div>
           </Suspense>
         </ErrorBoundary>
@@ -71,7 +91,7 @@ export function Hero() {
       <Drift amount={0.06} className="light -z-10 start-1/2 top-[30%] h-[90vmin] w-[90vmin] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 lg:start-[70%]" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-bg-900 to-transparent" aria-hidden="true" />
 
-      <div className="shell flex flex-1 flex-col justify-end gap-6 pb-[calc(var(--bar-h)+34px)] pt-[calc(var(--header-h)+12px)] md:pb-16 lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 lg:pb-20">
+      <div className="shell flex flex-1 flex-col justify-end gap-4 pb-[calc(var(--bar-h)+28px)] pt-[calc(var(--header-h)+4px)] md:pb-16 lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 lg:pb-20">
         <div className="hero-fade order-1 flex flex-1 items-center justify-center lg:order-2 lg:flex-none" style={{ "--i": -3 } as CSSProperties}>
           <HeroObject />
         </div>
@@ -86,10 +106,10 @@ export function Hero() {
             {word(t("hero.accent"), "accent", true)}
             {after.map((w, n) => word(w, `a${n}`))}
           </h1>
-          <p className="hero-fade mt-5 max-w-[40ch] text-ink-300" style={{ "--i": 0 } as CSSProperties}>
+          <p className="hero-fade mt-4 max-w-[40ch] text-ink-300" style={{ "--i": 0 } as CSSProperties}>
             {t("hero.sub")}
           </p>
-          <div className="hero-fade mt-7 flex flex-wrap gap-3" style={{ "--i": 1 } as CSSProperties}>
+          <div className="hero-fade mt-6 flex flex-wrap gap-3" style={{ "--i": 1 } as CSSProperties}>
             <TLink to="/order" className={btn("primary", "md", "max-xs:flex-1")}>
               {t("cta.order_print")}
               <Icon name="arrow" flip size={18} />

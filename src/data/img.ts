@@ -1,4 +1,4 @@
-import manifest from "./images.generated.json";
+import manifest from "./images.generated.json" with { type: "json" };
 import type { Img, L } from "./types";
 
 type Entry = { w: number; h: number; widths: number[]; lqip: string; svg?: boolean };

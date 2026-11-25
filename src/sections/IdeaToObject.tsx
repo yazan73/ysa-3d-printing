@@ -90,6 +90,9 @@ export function IdeaToObject() {
                 <ellipse cx="200" cy={VASE_2D.baseY + 6} rx="150" ry="20" fill="none" stroke="rgba(94,234,255,.16)" />
                 <ellipse cx="200" cy={VASE_2D.baseY + 6} rx="112" ry="14" fill="none" stroke="rgba(94,234,255,.1)" />
 
+                {/* faint ghost of the object, so the stage is never empty */}
+                <path className="idea-ghost" d={outline} fill="none" stroke="rgba(94,234,255,.12)" strokeDasharray="3 6" />
+
                 {/* 01 sketch: pencil strokes */}
                 <g className="idea-layer idea-sketch" fill="none" stroke="#A9B6C8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0">
                   <path className="idea-stroke" d={outline} />
@@ -131,7 +134,7 @@ export function IdeaToObject() {
               {/* 04 the finished object */}
               <div className="idea-layer idea-photo absolute inset-0">
                 <Picture img={ideaObject} fit="contain" sizes="(min-width: 1024px) 520px, 78vw" className="h-full w-full" />
-                <span className="idea-sheen pointer-events-none absolute inset-0 opacity-0" style={{ background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%)", mixBlendMode: "overlay" }} aria-hidden="true" />
+                <span className="idea-sheen pointer-events-none absolute inset-0 opacity-0" style={{ backgroundImage: "linear-gradient(105deg, transparent 42%, rgba(255,255,255,.6) 50%, transparent 58%)", backgroundSize: "300% 100%", backgroundPosition: "150% 0", backgroundRepeat: "no-repeat", mixBlendMode: "overlay", WebkitMaskImage: `url(${ideaObject.src}-960.webp)`, maskImage: `url(${ideaObject.src}-960.webp)`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }} aria-hidden="true" />
               </div>
 
               <p className="idea-count t-mono absolute end-0 top-2 hidden text-teal-400" aria-hidden="true">

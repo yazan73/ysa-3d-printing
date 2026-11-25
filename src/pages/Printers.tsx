@@ -1,3 +1,6 @@
+import { Shop } from "./Shop";
+
 export function Component() {
-  return <div className="shell pt-32">Printers</div>;
+  return <Shop kind="printer" />;
 }
+Component.displayName = "Printers";

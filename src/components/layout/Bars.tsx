@@ -68,15 +68,14 @@ export function StickyBottomBar() {
  * - a speech bubble after 5 seconds, once per session, dismissible
  * - context aware: on product and custom pages the message carries the code
  * - hides while the footer CTA is on screen
- * On phones the sticky bottom bar already has WhatsApp, so this shows from
- * tablet size up (and on phone pages that have no bar WhatsApp button).
+ * On phones the sticky bottom bar already carries the WhatsApp button in the
+ * thumb zone, so this floating one shows from tablet size up.
  */
 export function WhatsAppFab() {
   const { t, lang } = useT();
   const ctx = usePageContext();
   const { waMessage, footerVisible, overlays } = ui.use();
   const [bubble, setBubble] = useState(false);
-  const own = useOwnBar();
 
   useEffect(() => {
     if (readSession("ysa:bubble") === "1") return;
@@ -97,7 +96,7 @@ export function WhatsAppFab() {
 
   return (
     <div
-      className={cx("fixed start-4 z-[96] flex items-end gap-3 transition-[opacity,transform] duration-md ease-luxe md:start-6", own ? "hidden md:flex" : "flex", hidden && "pointer-events-none translate-y-4 opacity-0")}
+      className={cx("fixed start-4 z-[96] flex items-end gap-3 transition-[opacity,transform] duration-md ease-luxe md:start-6", "hidden md:flex", hidden && "pointer-events-none translate-y-4 opacity-0")}
       style={{ bottom: "calc(var(--fab-bottom) + env(safe-area-inset-bottom, 0px))" }}
       data-testid="wa-fab"
     >

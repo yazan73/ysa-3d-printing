@@ -9,7 +9,7 @@
     "preview": "vite preview --port 4173",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "images": "node scripts/images.mjs",
+    "images": "node scripts/images.mjs && node scripts/og.mjs",
     "fonts": "node scripts/fonts.mjs",
     "test": "playwright test",
     "test:unit": "playwright test --project=unit",
@@ -27,7 +27,7 @@
     "react-dom": "^18.3.1",
     "react-i18next": "^18.0.3",
     "react-router-dom": "^6.30.6",
-    "three": "^0.187.0",
+    "three": "^0.170.0",
     "vite-react-ssg": "^0.9.2"
   },
   "devDependencies": {
@@ -36,7 +36,7 @@
     "@types/node": "^26.6.10",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.7.0",
     "eslint": "^10.15.0",

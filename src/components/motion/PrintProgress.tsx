@@ -52,7 +52,7 @@ export function PrintProgress() {
       <div ref={tip} className="absolute start-0 top-[-2.5px]" style={{ transform: "translate3d(0,0,0)" }}>
         <span className="nozzle block -translate-x-1/2 rtl:translate-x-1/2" />
       </div>
-      <div ref={label} className="absolute end-3 top-2.5 rounded-md bg-bg-950/80 px-2 py-1 font-mono text-[0.625rem] text-teal-400 opacity-0 transition-opacity duration-sm md:end-5">
+      <div ref={label} className="absolute end-3 top-[calc(var(--header-h)+10px)] rounded-md bg-bg-950/80 px-2 py-1 font-mono text-[0.625rem] text-teal-400 opacity-0 transition-opacity duration-sm md:end-5">
         <span className="font-body">{t("progress.label")}</span> <bdi dir="ltr" ref={pct}>0%</bdi>
       </div>
     </div>

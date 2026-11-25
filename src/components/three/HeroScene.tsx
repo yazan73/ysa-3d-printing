@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import * as THREE from "three";
@@ -8,7 +8,7 @@ import { vaseRadius } from "@/lib/vase";
    slow turntable. Loaded lazily, only on capable devices (tier "full").
    This is the ONLY place React Three Fiber is used. */
 
-const LAYERS = 96;
+const LAYERS = 110;
 const SEGMENTS = 72;
 const HEIGHT = 3.1;
 
@@ -25,10 +25,10 @@ function useVaseGeometry() {
       const base = vaseRadius(t);
       const twist = t * Math.PI * 0.9;
       // tiny step on every layer so the surface catches light like a real FDM print
-      const step = 1 + (y % 2 === 0 ? 0.006 : -0.006);
+      const step = 1 + (y % 2 === 0 ? 0.011 : -0.011);
       for (let s = 0; s <= SEGMENTS; s++) {
         const a = (s / SEGMENTS) * Math.PI * 2;
-        const ribs = 1 + 0.075 * Math.cos(8 * a + twist * 2.4);
+        const ribs = 1 + 0.1 * Math.cos(8 * a + twist * 2.4);
         const r = base * ribs * step;
         positions.push(Math.cos(a) * r, (t - 0.5) * HEIGHT, Math.sin(a) * r);
         tmp.copy(blue).lerp(teal, Math.pow(t, 0.8));
@@ -101,36 +101,17 @@ type Props = {
   onReady: () => void;
   /** Render one still frame and keep the buffer (used to make the poster image). */
   capture?: boolean;
+  /** False while the hero is off screen or the tab is hidden: rendering pauses. */
+  active: boolean;
 };
 
-export default function HeroScene({ onReady, capture }: Props) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(true);
-
-  // Pause rendering while the hero is off screen or the tab is hidden.
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    let visible = true;
-    const sync = () => setActive(visible && !document.hidden);
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      sync();
-    });
-    io.observe(el);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      io.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, []);
-
+export default function HeroScene({ onReady, capture, active }: Props) {
   return (
-    <div ref={wrap} className="absolute inset-0" data-hero-canvas>
+    <div className="absolute inset-0" data-hero-canvas>
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={capture ? 3 : [1, 1.75]}
         frameloop={active ? "always" : "never"}
-        camera={{ position: [0, 0.35, 7.4], fov: 30 }}
+        camera={{ position: [0, 0.35, 8], fov: 30 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: !!capture }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x000000, 0);

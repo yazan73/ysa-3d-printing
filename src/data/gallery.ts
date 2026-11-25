@@ -1,4 +1,4 @@
-import credits from "./photo-credits.json";
+import credits from "./photo-credits.json" with { type: "json" };
 import { img } from "./img";
 import type { Img, L } from "./types";
 

@@ -5,7 +5,7 @@ import "./i18n";
 import "./styles/globals.css";
 
 export const createRoot = ViteReactSSG(
-  { routes, basename: import.meta.env.BASE_URL, future: { v7_relativeSplatPath: true, v7_fetcherPersist: true, v7_normalizeFormMethod: true, v7_partialHydration: true, v7_skipActionErrorRevalidation: true } },
+  { routes, basename: import.meta.env.BASE_URL },
   ({ isClient }) => {
     if (!isClient) return;
     // The host serves 404.html for unknown addresses. If the address actually

@@ -54,8 +54,8 @@ async function walk(dir) {
 const newer = async (a, b) => !existsSync(b) || (await stat(a)).mtimeMs > (await stat(b)).mtimeMs;
 
 /** Product shots: trim the empty border, centre on a white square with margin. */
-async function productCanvas(file) {
-  const flat = await sharp(file).flatten({ background: "#ffffff" }).toBuffer();
+async function productCanvas(file, key) {
+  const flat = await sharp(await cropped(file, key)).flatten({ background: "#ffffff" }).toBuffer();
   let trimmed;
   try {
     trimmed = await sharp(flat).trim({ background: "#ffffff", threshold: 18 }).toBuffer();
@@ -72,7 +72,7 @@ async function productCanvas(file) {
 
 async function processRaster(file, key, manifest) {
   const isProduct = key.startsWith("printers/");
-  const input = isProduct ? await productCanvas(file) : await cropped(file, key);
+  const input = isProduct ? await productCanvas(file, key) : await cropped(file, key);
   const meta = await sharp(input).metadata();
   let widths = WIDTHS.filter((w) => w <= meta.width * 1.02);
   if (!widths.length) widths = [Math.min(meta.width, 480)];
