@@ -38,7 +38,10 @@ export function Preloader() {
         </div>
         <div className="pl-meta">
           <span>YSA / 3D</span>
-          <span className="pl-count">0%</span>
+          {/* The inline script in index.html writes the percentage before React starts, so React must leave this text alone. */}
+          <span className="pl-count" suppressHydrationWarning>
+            0%
+          </span>
         </div>
       </div>
     </div>
