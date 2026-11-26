@@ -9,3 +9,6 @@ shots
 .env
 .env.*
 .lighthouse
+
+# Local Netlify folder
+.netlify

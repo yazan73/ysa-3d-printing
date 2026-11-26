@@ -48,7 +48,7 @@ function familyOf(hex: string): string {
   if (h < 42) return "orange";
   if (h < 70) return "yellow";
   if (h < 170) return "green";
-  if (h < 255) return "blue";
+  if (h < 245) return "blue";
   return "purple";
 }
 
