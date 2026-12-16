@@ -315,7 +315,9 @@ html.pl-run .pl { display: block; position: fixed; inset: 0; z-index: 300; anima
    ========================================================================== */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+/* Only the horizontal axis: "contain" on both axes stopped vertical swipes
+   that start on a carousel from scrolling the page (felt stuck on phones). */
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior-x: contain; }
 .lenis.lenis-stopped { overflow: clip; }
 html.scroll-locked, html.scroll-locked body { overflow: hidden; }
 
@@ -363,3 +365,5 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
 
 /* Printers carousel, pinned horizontal mode on desktop (added by the choreography) */
 .pr-pin.is-pinned .pr-track { overflow: visible; scroll-snap-type: none; }
+.pr-pin.is-pinned .pr-arrows { display: none; }
+.pr-pin.is-pinned .pr-progress { display: block; }

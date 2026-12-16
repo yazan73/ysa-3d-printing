@@ -55,6 +55,16 @@ export function Printers() {
     };
   }, []);
 
+  // Prev / next for desktop screens too short for the pinned scroll (mouse users
+  // cannot swipe). In RTL "next" moves the track the other way.
+  const step = (dir: 1 | -1) => {
+    const el = track.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (!el || !card) return;
+    const amount = (card.offsetWidth + 24) * dir * (isRTL ? -1 : 1);
+    el.scrollBy({ left: amount, behavior: "smooth" });
+  };
+
   return (
     <section ref={scope} id="printers" aria-labelledby="printers-title" className="relative">
       <div className="pr-pin relative flex flex-col justify-center overflow-hidden py-[var(--section)] lg:min-h-[100svh] lg:py-[calc(var(--header-h)+24px)]">
@@ -74,7 +84,7 @@ export function Printers() {
             <li key={p.code} className="w-[78vw] max-w-[360px] shrink-0 snap-center sm:w-[46vw] lg:w-[400px] lg:max-w-none">
               <article className="card gborder group relative flex h-full flex-col p-3" data-testid="printer-card" data-code={p.code}>
                 <TLink to={`/product/${p.code}`} wipe={false} className="block" data-cursor="view" aria-label={tl(p.name)}>
-                  <div className="stage aspect-square">
+                  <div className="stage aspect-square lg:aspect-[4/3]">
                     <div className="pr-parallax h-full w-full p-5">{p.images[0] && <Picture img={p.images[0]} fit="contain" className="h-full w-full" sizes="(min-width: 1024px) 400px, 78vw" />}</div>
                   </div>
                 </TLink>
@@ -121,7 +131,15 @@ export function Printers() {
               <span key={i} className={cx("h-1.5 rounded-full transition-all duration-sm ease-luxe", i === active ? "w-6 bg-teal-400" : "w-1.5 bg-ink-500/40")} />
             ))}
           </div>
-          <div className="relative hidden h-px bg-line lg:block" aria-hidden="true">
+          <div className="pr-arrows hidden items-center justify-center gap-3 lg:flex">
+            <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label={t("cta.back")}>
+              <Icon name="arrow" className="-scale-x-100 rtl:scale-x-100" />
+            </button>
+            <button type="button" className="icon-btn" onClick={() => step(1)} aria-label={t("cta.next")}>
+              <Icon name="arrow" flip />
+            </button>
+          </div>
+          <div className="pr-progress relative hidden h-px bg-line" aria-hidden="true">
             <span className="pr-bar absolute inset-0 h-px bg-teal-400" style={{ transform: "scaleX(0.06)", transformOrigin: "var(--origin-start)" }} />
           </div>
         </div>

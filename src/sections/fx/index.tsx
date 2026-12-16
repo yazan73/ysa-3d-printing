@@ -172,14 +172,30 @@ function PrintersFx({ scope, isRTL }: FxProps) {
       const root = scope.current;
       if (!root) return;
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
+      // Pin only when a whole card fits under the heading; shorter laptop
+      // screens keep the native carousel with prev / next buttons.
+      mm.add("(min-width: 1024px) and (min-height: 860px)", () => {
         const pin = root.querySelector<HTMLElement>(".pr-pin");
         const track = root.querySelector<HTMLElement>(".pr-track");
         if (!pin || !track) return;
         pin.classList.add("is-pinned");
         track.scrollLeft = 0;
         const dir = isRTL ? 1 : -1; // RTL moves the other way
-        const distance = () => Math.max(0, track.scrollWidth - pin.clientWidth);
+        // Travel until the last item sits one gutter inside the screen edge.
+        const distance = () => {
+          const prev = gsap.getProperty(track, "x") as number;
+          gsap.set(track, { x: 0 });
+          const last = track.lastElementChild as HTMLElement | null;
+          const gutter = parseFloat(getComputedStyle(track).paddingInlineStart) || 0;
+          let d = 0;
+          if (last) {
+            const r = last.getBoundingClientRect();
+            const p = pin.getBoundingClientRect();
+            d = isRTL ? p.left + gutter - r.left : r.right - (p.right - gutter);
+          }
+          gsap.set(track, { x: prev });
+          return Math.max(0, d);
+        };
         const bar = root.querySelector(".pr-bar");
         const tween = gsap.to(track, {
           x: () => dir * distance(),
