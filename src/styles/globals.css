@@ -320,6 +320,10 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior-x: contain; }
 .lenis.lenis-stopped { overflow: clip; }
 html.scroll-locked, html.scroll-locked body { overflow: hidden; }
+/* Keep the scrollbar's space when a dialog locks scrolling, so the page does
+   not widen, reflow and jump on open / close (desktop browsers with a classic
+   scrollbar, e.g. Windows). */
+html { scrollbar-gutter: stable; }
 
 /* Custom cursor (desktop, fine pointers only) */
 @media (hover: hover) and (pointer: fine) {

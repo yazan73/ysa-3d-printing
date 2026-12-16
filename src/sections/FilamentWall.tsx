@@ -61,14 +61,15 @@ export function SpoolDetail({ pick, onClose, onColor }: { pick: Pick; onClose: (
   if (!color) return null;
   return (
     <div className="fixed inset-0 z-[120] grid place-items-end p-3 sm:place-items-center" data-testid="spool-detail">
-      <m.div className="absolute inset-0 bg-bg-950/75" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: duration.sm }} onClick={onClose} aria-hidden="true" />
+      <m.div className="absolute inset-0 bg-bg-950/75" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: duration.md, ease: ease.inOut }} onClick={onClose} aria-hidden="true" />
       <m.div
         role="dialog"
         aria-modal="true"
         aria-label={`${tl(product.name)}: ${tl(color.name)}`}
         data-lenis-prevent
-        layoutId={`spool-card-${product.code}`}
-        transition={spring.ui}
+        initial={{ opacity: 0, y: 28, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: duration.md, ease: ease.luxe } }}
+        exit={{ opacity: 0, y: 20, scale: 0.97, transition: { duration: duration.sm, ease: ease.inOut } }}
         className="gborder relative max-h-[88dvh] w-full max-w-[460px] overflow-y-auto overscroll-contain rounded-panel bg-bg-800 p-5 md:p-7"
         style={{ ["--gb" as string]: 0.8, marginBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
@@ -76,7 +77,7 @@ export function SpoolDetail({ pick, onClose, onColor }: { pick: Pick; onClose: (
           <Icon name="x" />
         </button>
         <div className="flex items-center gap-5">
-          <m.div layoutId={`spool-${product.code}-${pick.color}`} transition={spring.ui} className="w-24 shrink-0">
+          <m.div layoutId={`spool-${product.code}-${pick.color}`} transition={spring.soft} className="w-24 shrink-0">
             <Spool hex={color.hex} className="w-full" />
           </m.div>
           <div className="min-w-0 pe-12">
@@ -211,7 +212,7 @@ export function FilamentWall() {
                       <Reveal as="li" kind="drop" key={`${s.product.code}-${s.color}`} i={i % 8} className="flex flex-col items-center gap-2">
                         <button type="button" onClick={() => setPick(s)} aria-label={t("filaments.spool_label", { color: tl(c.name), name: tl(s.product.name) })} className="group w-full rounded-full transition-transform duration-sm ease-luxe hover:-translate-y-1 active:scale-95" data-testid="spool" data-code={s.product.code}>
                           {open ? <span className="block aspect-square w-full" /> : (
-                            <m.div layoutId={`spool-${s.product.code}-${s.color}`} transition={spring.ui}>
+                            <m.div layoutId={`spool-${s.product.code}-${s.color}`} transition={spring.soft}>
                               <Spool hex={c.hex} className="w-full" />
                             </m.div>
                           )}
