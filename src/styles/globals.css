@@ -327,8 +327,9 @@ html { scrollbar-gutter: stable; }
 @keyframes wipe-in { from { transform: var(--from); } }
 
 /* Filament spool, CSS only. Tint with --c. */
+/* No `position` here: it came after the utilities and overrode `absolute`,
+   which stacked the spools of the services card on top of its title. */
 .spool {
-  position: relative;
   background:
     radial-gradient(circle, rgb(var(--bg-950)) 0 7%, #1a2740 7.5% 17%, rgb(var(--bg-950)) 17.5% 19%, transparent 19.5%),
     repeating-radial-gradient(circle, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 4.5%),
