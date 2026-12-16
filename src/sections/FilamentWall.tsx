@@ -181,36 +181,49 @@ export function FilamentWall() {
           <SplitHeading id="filaments-title" text={t("filaments.title")} className="t-display metal" />
         </SectionHead>
 
-        <div className="mt-12 grid gap-x-10 gap-y-9 md:grid-cols-2 lg:mt-16">
-          {groups.map((group) => (
-            <div key={group.material}>
-              <div className="mb-4 flex items-baseline justify-between border-b border-line pb-2.5">
-                <h3 className="font-display text-[1.25rem] font-bold text-ink-100">
-                  <bdi dir="ltr">{group.material}</bdi>
-                </h3>
-                <span className="t-caption text-ink-500">{tl(materialProps[group.material].finish)}</span>
+        {/* One material per row, stacked: what the material is on the start
+            side, its colours beside it (under it on phones). */}
+        <div className="mt-12 grid gap-5 lg:mt-16 lg:gap-6">
+          {groups.map((group) => {
+            const props = materialProps[group.material];
+            return (
+              <div key={group.material} className="card gborder grid gap-5 p-4 sm:p-6 lg:grid-cols-[300px_1fr] lg:gap-10" data-testid="material-group">
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="font-display text-[1.625rem] font-bold leading-none text-ink-100">
+                      <bdi dir="ltr">{group.material}</bdi>
+                    </h3>
+                    <span className="rounded-full bg-teal-400/10 px-2.5 py-1 text-[0.75rem] font-medium text-teal-400">{tl(props.finish)}</span>
+                  </div>
+                  <p className="text-[0.9375rem] leading-relaxed text-ink-300">{tl(props.note)}</p>
+                  <div className="mt-1 grid gap-2 rounded-2xl bg-bg-900/60 p-3">
+                    <Meter label={t("filaments.strength")} value={props.strength} />
+                    <Meter label={t("filaments.flexibility")} value={props.flexibility} />
+                    <Meter label={t("filaments.heat")} value={props.heat} />
+                  </div>
+                </div>
+                <ul className="grid grid-cols-4 content-center gap-x-3 gap-y-4 sm:grid-cols-8">
+                  {group.spools.map((s) => {
+                    const c = s.product.colors![s.color];
+                    const open = pick?.product.code === s.product.code && pick.color === s.color;
+                    const i = n++;
+                    return (
+                      <Reveal as="li" kind="drop" key={`${s.product.code}-${s.color}`} i={i % 8} className="flex flex-col items-center gap-2">
+                        <button type="button" onClick={() => setPick(s)} aria-label={t("filaments.spool_label", { color: tl(c.name), name: tl(s.product.name) })} className="group w-full rounded-full transition-transform duration-sm ease-luxe hover:-translate-y-1 active:scale-95" data-testid="spool" data-code={s.product.code}>
+                          {open ? <span className="block aspect-square w-full" /> : (
+                            <m.div layoutId={`spool-${s.product.code}-${s.color}`} transition={spring.ui}>
+                              <Spool hex={c.hex} className="w-full" />
+                            </m.div>
+                          )}
+                        </button>
+                        <span className="line-clamp-1 text-center text-[0.75rem] text-ink-500">{tl(c.name)}</span>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
               </div>
-              <ul className="grid grid-cols-4 gap-x-3 gap-y-4">
-                {group.spools.map((s) => {
-                  const c = s.product.colors![s.color];
-                  const open = pick?.product.code === s.product.code && pick.color === s.color;
-                  const i = n++;
-                  return (
-                    <Reveal as="li" kind="drop" key={`${s.product.code}-${s.color}`} i={i % 8} className="flex flex-col items-center gap-2">
-                      <button type="button" onClick={() => setPick(s)} aria-label={t("filaments.spool_label", { color: tl(c.name), name: tl(s.product.name) })} className="group w-full rounded-full transition-transform duration-sm ease-luxe hover:-translate-y-1 active:scale-95" data-testid="spool" data-code={s.product.code}>
-                        {open ? <span className="block aspect-square w-full" /> : (
-                          <m.div layoutId={`spool-${s.product.code}-${s.color}`} transition={spring.ui}>
-                            <Spool hex={c.hex} className="w-full" />
-                          </m.div>
-                        )}
-                      </button>
-                      <span className="line-clamp-1 text-center text-[0.75rem] text-ink-500">{tl(c.name)}</span>
-                    </Reveal>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-14 grid items-start gap-6 lg:mt-20 lg:grid-cols-[1.1fr_0.9fr]">
