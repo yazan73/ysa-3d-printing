@@ -30,7 +30,7 @@ function Media({ product, color }: { product: Product; color: number }) {
   const many = images.length > 1;
 
   if (product.category === "filament") {
-    const hex = product.colors?.[color]?.hex ?? "#2EE6D6";
+    const hex = product.colors?.[color]?.hex ?? "#48C2B4";
     return (
       <div className="stage-dark plate relative grid aspect-square place-items-center !rounded-panel">
         <span className="light inset-[10%]" aria-hidden="true" />

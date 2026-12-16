@@ -8,25 +8,16 @@
    Fonts: self-hosted, subset by script. Latin text always falls to the Latin
    family and Arabic text to the Arabic family thanks to unicode-range.
    ========================================================================== */
+/* Cairo (SIL OFL 1.1), the site font in both languages, variable 200-1000 */
 @font-face {
-  font-family: "Alexandria"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("/fonts/alexandria-arabic.woff2") format("woff2");
+  font-family: "Cairo"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url("/fonts/cairo-arabic.woff2") format("woff2");
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 @font-face {
-  font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("/fonts/plex-arabic-400.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url("/fonts/plex-arabic-500.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600 700; font-display: swap;
-  src: url("/fonts/plex-arabic-600.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  font-family: "Cairo"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url("/fonts/cairo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Aref Ruqaa"; font-style: normal; font-weight: 700; font-display: swap;
@@ -37,16 +28,6 @@
   font-family: "Amiri"; font-style: normal; font-weight: 700; font-display: swap;
   src: url("/fonts/amiri-700.woff2") format("woff2");
   unicode-range: U+0600-06FF, U+0750-077F, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
-  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
@@ -94,9 +75,9 @@
    Type scale
    ========================================================================== */
 @layer components {
-  .t-display { font-size: var(--fs-display); line-height: calc(1.08 + var(--lh-shift) * 1.4); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; }
-  .t-h1 { font-size: var(--fs-h1); line-height: calc(1.1 + var(--lh-shift) * 1.3); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; }
-  .t-h2 { font-size: var(--fs-h2); line-height: calc(1.15 + var(--lh-shift) * 1.2); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; }
+  .t-display { font-size: var(--fs-display); line-height: calc(1.08 + var(--lh-shift) * 1.4); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; }
+  .t-h1 { font-size: var(--fs-h1); line-height: calc(1.1 + var(--lh-shift) * 1.3); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+  .t-h2 { font-size: var(--fs-h2); line-height: calc(1.15 + var(--lh-shift) * 1.2); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.005em; }
   .t-h3 { font-size: var(--fs-h3); line-height: calc(1.25 + var(--lh-shift)); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
   .t-body { font-size: var(--fs-body); line-height: calc(1.6 + var(--lh-shift)); }
   .t-caption { font-size: var(--fs-caption); line-height: calc(1.45 + var(--lh-shift)); }
@@ -111,7 +92,7 @@
 
   /* Metallic gradient display type with a rare white sheen sweep */
   .metal {
-    background-image: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.9) 50%, transparent 58%), linear-gradient(120deg, #7df3e8, #2ee6d6 20%, #16b8e8 55%, #5b8ff5);
+    background-image: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.9) 50%, transparent 58%), var(--grad-logo);
     background-size: 300% 100%, 100% 100%;
     background-position: 160% 0, 0 0;
     background-repeat: no-repeat;
@@ -160,7 +141,7 @@
 
   /* Product "stage": a lit plinth so every product photo sits in the same light */
   .stage { position: relative; isolation: isolate; overflow: hidden; border-radius: 16px; background: radial-gradient(120% 90% at 50% 18%, #f4f9fb 0%, #dfeaf0 48%, #b9cbd6 100%); }
-  .stage::after { content: ""; position: absolute; inset-inline: 12%; bottom: 7%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(7, 11, 20, 0.34), transparent); z-index: 0; filter: blur(2px); }
+  .stage::after { content: ""; position: absolute; inset-inline: 12%; bottom: 7%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(23, 26, 32, 0.34), transparent); z-index: 0; filter: blur(2px); }
   .stage img { position: relative; z-index: 1; mix-blend-mode: multiply; }
   .stage-dark { position: relative; isolation: isolate; overflow: hidden; border-radius: 16px; background: radial-gradient(90% 70% at 50% 30%, rgb(var(--teal-400) / 0.16), transparent 70%), rgb(var(--bg-950)); }
 
@@ -315,9 +296,15 @@ html.pl-run .pl { display: block; position: fixed; inset: 0; z-index: 300; anima
    ========================================================================== */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+/* Only the horizontal axis: "contain" on both axes stopped vertical swipes
+   that start on a carousel from scrolling the page (felt stuck on phones). */
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior-x: contain; }
 .lenis.lenis-stopped { overflow: clip; }
 html.scroll-locked, html.scroll-locked body { overflow: hidden; }
+/* Keep the scrollbar's space when a dialog locks scrolling, so the page does
+   not widen, reflow and jump on open / close (desktop browsers with a classic
+   scrollbar, e.g. Windows). */
+html { scrollbar-gutter: stable; }
 
 /* Custom cursor (desktop, fine pointers only) */
 @media (hover: hover) and (pointer: fine) {
@@ -346,8 +333,8 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
     radial-gradient(circle, rgb(var(--bg-950)) 0 7%, #1a2740 7.5% 17%, rgb(var(--bg-950)) 17.5% 19%, transparent 19.5%),
     repeating-radial-gradient(circle, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 4.5%),
     conic-gradient(from 215deg, rgba(255, 255, 255, 0.38), transparent 22%, rgba(0, 0, 0, 0.32) 50%, transparent 78%, rgba(255, 255, 255, 0.38)),
-    var(--c, #2ee6d6);
-  box-shadow: 0 0 0 3px #101a2c, 0 0 0 4px rgba(94, 234, 255, 0.16), 0 14px 26px -12px rgba(0, 0, 0, 0.9);
+    var(--c, #48c2b4);
+  box-shadow: 0 0 0 3px #101a2c, 0 0 0 4px rgba(93, 175, 160, 0.16), 0 14px 26px -12px rgba(0, 0, 0, 0.9);
 }
 
 /* Idea to Object: static by default, stage mode once the choreography loads */
@@ -363,3 +350,5 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
 
 /* Printers carousel, pinned horizontal mode on desktop (added by the choreography) */
 .pr-pin.is-pinned .pr-track { overflow: visible; scroll-snap-type: none; }
+.pr-pin.is-pinned .pr-arrows { display: none; }
+.pr-pin.is-pinned .pr-progress { display: block; }

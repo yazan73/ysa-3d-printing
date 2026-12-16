@@ -120,9 +120,9 @@ export default function HeroScene({ onReady, capture, active }: Props) {
       >
         <ambientLight intensity={0.5} />
         <directionalLight position={[3.5, 5, 4]} intensity={2.6} color="#e8fdff" />
-        <directionalLight position={[-4, 2, -3]} intensity={1.4} color="#2ee6d6" />
-        <pointLight position={[-3.2, 0.4, 2.6]} intensity={26} color="#2ee6d6" />
-        <pointLight position={[2.6, -1.6, 2.8]} intensity={9} color="#ff7a1a" />
+        <directionalLight position={[-4, 2, -3]} intensity={1.4} color="#48c2b4" />
+        <pointLight position={[-3.2, 0.4, 2.6]} intensity={26} color="#48c2b4" />
+        <pointLight position={[2.6, -1.6, 2.8]} intensity={9} color="#f2783a" />
         {capture ? (
           <Vase still />
         ) : (

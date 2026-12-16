@@ -77,9 +77,9 @@ export function IdeaToObject() {
                     <path d={outline} />
                   </clipPath>
                   <linearGradient id="idea-grad" x1="0" y1="1" x2="0" y2="0">
-                    <stop offset="0" stopColor="#2563EB" />
-                    <stop offset=".5" stopColor="#16B8E8" />
-                    <stop offset="1" stopColor="#2EE6D6" />
+                    <stop offset="0" stopColor="#3F7AAE" />
+                    <stop offset=".5" stopColor="#3A9FAF" />
+                    <stop offset="1" stopColor="#48C2B4" />
                   </linearGradient>
                   <pattern id="idea-lines" width="400" height="5" patternUnits="userSpaceOnUse">
                     <rect width="400" height="3.4" fill="url(#idea-grad)" />
@@ -87,11 +87,11 @@ export function IdeaToObject() {
                 </defs>
 
                 {/* build plate */}
-                <ellipse cx="200" cy={VASE_2D.baseY + 6} rx="150" ry="20" fill="none" stroke="rgba(94,234,255,.16)" />
-                <ellipse cx="200" cy={VASE_2D.baseY + 6} rx="112" ry="14" fill="none" stroke="rgba(94,234,255,.1)" />
+                <ellipse cx="200" cy={VASE_2D.baseY + 6} rx="150" ry="20" fill="none" stroke="rgba(93, 175, 160,.16)" />
+                <ellipse cx="200" cy={VASE_2D.baseY + 6} rx="112" ry="14" fill="none" stroke="rgba(93, 175, 160,.1)" />
 
                 {/* faint ghost of the object, so the stage is never empty */}
-                <path className="idea-ghost" d={outline} fill="none" stroke="rgba(94,234,255,.12)" strokeDasharray="3 6" />
+                <path className="idea-ghost" d={outline} fill="none" stroke="rgba(93, 175, 160,.12)" strokeDasharray="3 6" />
 
                 {/* 01 sketch: pencil strokes */}
                 <g className="idea-layer idea-sketch" fill="none" stroke="#A9B6C8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0">
@@ -105,7 +105,7 @@ export function IdeaToObject() {
                 </g>
 
                 {/* 02 wireframe */}
-                <g className="idea-layer idea-wire" fill="none" stroke="#2EE6D6" strokeWidth="1" opacity="0">
+                <g className="idea-layer idea-wire" fill="none" stroke="#48C2B4" strokeWidth="1" opacity="0">
                   {rings.map(([cy, rx, ry], i) => (
                     <ellipse key={i} cx="200" cy={cy} rx={rx} ry={ry} opacity={0.55} />
                   ))}
@@ -119,14 +119,14 @@ export function IdeaToObject() {
                   <g clipPath="url(#idea-clip)">
                     <g clipPath="url(#idea-vase)">
                       <rect x="60" y="50" width="280" height="330" fill="url(#idea-lines)" />
-                      <rect x="60" y="50" width="100" height="330" fill="rgba(5,8,15,.28)" />
+                      <rect x="60" y="50" width="100" height="330" fill="rgba(18, 20, 24,.28)" />
                       <rect x="250" y="50" width="26" height="330" fill="rgba(255,255,255,.2)" />
                     </g>
                   </g>
                   <g className="idea-nozzle">
                     <path d="M-7-22h14l-3 14h-8z" fill="#A9B6C8" opacity=".85" />
-                    <circle r="9" fill="#FF7A1A" opacity=".28" />
-                    <circle r="4" fill="#FF7A1A" />
+                    <circle r="9" fill="#F2783A" opacity=".28" />
+                    <circle r="4" fill="#F2783A" />
                   </g>
                 </g>
               </svg>

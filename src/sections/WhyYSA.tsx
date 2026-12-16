@@ -50,7 +50,7 @@ export function WhyYSA() {
       </div>
 
       <div className="mt-16 grid gap-3 md:mt-24" aria-hidden="true">
-        <Marquee seconds={38}>
+        <Marquee seconds={24}>
           {wordsA.map((w) => (
             <span key={w} className="flex items-center gap-6 px-3 font-display text-[clamp(1.75rem,6vw,3.5rem)] font-bold text-ink-100" dir="auto">
               {w}
@@ -58,7 +58,7 @@ export function WhyYSA() {
             </span>
           ))}
         </Marquee>
-        <Marquee seconds={44} reverse>
+        <Marquee seconds={28} reverse>
           {wordsB.map((w) => (
             <span key={w} className="flex items-center gap-6 px-3 font-display text-[clamp(1.75rem,6vw,3.5rem)] font-bold text-transparent [-webkit-text-stroke:1px_rgb(var(--teal-400)/0.55)]" dir="auto">
               {w}

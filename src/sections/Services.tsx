@@ -18,24 +18,24 @@ function CubeArt() {
     <svg viewBox="0 0 240 240" className="h-full w-full" aria-hidden="true">
       <defs>
         <linearGradient id="svc-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2EE6D6" />
-          <stop offset=".5" stopColor="#16B8E8" />
-          <stop offset="1" stopColor="#2563EB" />
+          <stop offset="0" stopColor="#48C2B4" />
+          <stop offset=".5" stopColor="#3A9FAF" />
+          <stop offset="1" stopColor="#3F7AAE" />
         </linearGradient>
         <clipPath id="svc-hex">
           <path d="M120 28 200 74v92l-80 46-80-46V74Z" />
         </clipPath>
       </defs>
-      <ellipse cx="120" cy="206" rx="96" ry="14" fill="none" stroke="rgba(94,234,255,.18)" />
+      <ellipse cx="120" cy="206" rx="96" ry="14" fill="none" stroke="rgba(93, 175, 160,.18)" />
       <g clipPath="url(#svc-hex)" fill="url(#svc-g)">
         {Array.from({ length: 19 }, (_, i) => (
           <rect key={i} x="36" y={28 + i * 10} width="168" height="6.4" rx="1" opacity={i < 5 ? 0.25 + i * 0.15 : 1} />
         ))}
       </g>
-      <path d="M120 120 200 74M120 120 40 74M120 120v92" stroke="rgb(13,20,34)" strokeWidth="6" strokeLinecap="round" fill="none" />
+      <path d="M120 120 200 74M120 120 40 74M120 120v92" stroke="rgb(29, 32, 39)" strokeWidth="6" strokeLinecap="round" fill="none" />
       <path d="M113 14h14l-3 12h-8z" fill="#A9B6C8" />
-      <circle cx="120" cy="30" r="9" fill="#FF7A1A" opacity=".28" />
-      <circle cx="120" cy="30" r="4" fill="#FF7A1A" />
+      <circle cx="120" cy="30" r="9" fill="#F2783A" opacity=".28" />
+      <circle cx="120" cy="30" r="4" fill="#F2783A" />
     </svg>
   );
 }
@@ -117,8 +117,8 @@ export function Services() {
             to="/filaments"
             art={
               <div className="relative h-full w-full">
-                <Spool hex={spoolColors[0]?.hex ?? "#2EE6D6"} className="absolute start-[4%] top-[6%] w-[58%]" />
-                <Spool hex={spoolColors[1]?.hex ?? "#FF7A1A"} className="absolute end-[2%] top-[30%] w-[48%]" />
+                <Spool hex={spoolColors[0]?.hex ?? "#48C2B4"} className="absolute start-[4%] top-[6%] w-[58%]" />
+                <Spool hex={spoolColors[1]?.hex ?? "#F2783A"} className="absolute end-[2%] top-[30%] w-[48%]" />
                 <Spool hex={spoolColors[2]?.hex ?? "#F2F6FA"} className="absolute bottom-[2%] start-[20%] w-[40%]" />
               </div>
             }

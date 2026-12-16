@@ -9,17 +9,17 @@ import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 function Spaghetti() {
   return (
     <svg viewBox="0 0 320 240" className="mx-auto w-[min(78vw,340px)]" aria-hidden="true">
-      <ellipse cx="160" cy="214" rx="130" ry="14" fill="none" stroke="rgba(94,234,255,.2)" />
-      <g fill="none" stroke="#2EE6D6" strokeWidth="3" strokeLinecap="round" strokeDasharray="14 6" style={{ animation: "spag 2.6s linear infinite" }}>
+      <ellipse cx="160" cy="214" rx="130" ry="14" fill="none" stroke="rgba(93, 175, 160,.2)" />
+      <g fill="none" stroke="#48C2B4" strokeWidth="3" strokeLinecap="round" strokeDasharray="14 6" style={{ animation: "spag 2.6s linear infinite" }}>
         <path d="M160 96c-40 10-70 26-62 50s58 2 76 20-58 20-70 34 66 12 110 8" />
         <path d="M160 96c36 14 74 20 68 44s-52-6-74 16 70 16 62 36-84 10-118 12" opacity=".7" />
         <path d="M160 96c-10 30-44 34-30 62s62-22 70 4-74 30-52 44 60-2 84-2" opacity=".5" />
       </g>
       <g style={{ transformOrigin: "160px 40px", animation: "wobble 1.8s ease-in-out infinite" }}>
-        <rect x="128" y="20" width="64" height="40" rx="8" fill="#152033" stroke="rgba(94,234,255,.35)" />
+        <rect x="128" y="20" width="64" height="40" rx="8" fill="#272b34" stroke="rgba(93, 175, 160,.35)" />
         <path d="M148 60h24l-6 24h-12z" fill="#A9B6C8" />
-        <circle cx="160" cy="90" r="11" fill="#FF7A1A" opacity=".28" />
-        <circle cx="160" cy="90" r="5" fill="#FF7A1A" />
+        <circle cx="160" cy="90" r="11" fill="#F2783A" opacity=".28" />
+        <circle cx="160" cy="90" r="5" fill="#F2783A" />
       </g>
     </svg>
   );

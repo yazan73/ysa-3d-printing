@@ -19,8 +19,8 @@ const STEPS = [
 function Nozzle() {
   return (
     <g className="how-nozzle" style={{ opacity: 0 }}>
-      <circle r="10" fill="#FF7A1A" opacity=".25" />
-      <circle r="4.5" fill="#FF7A1A" />
+      <circle r="10" fill="#F2783A" opacity=".25" />
+      <circle r="4.5" fill="#F2783A" />
     </g>
   );
 }
@@ -43,14 +43,14 @@ export function HowItWorks() {
         <div className="relative mx-auto mt-14 max-w-[1040px] lg:mt-20">
           {/* Vertical path (phones and tablets) */}
           <svg className="absolute inset-y-0 start-[27px] h-full w-[40px] -translate-x-1/2 overflow-visible rtl:translate-x-1/2 lg:hidden" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M20 0C44 90-4 150 20 240s24 150 0 240 12 90 0 120" fill="none" stroke="rgba(94,234,255,.14)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-            <path className="how-path" d="M20 0C44 90-4 150 20 240s24 150 0 240 12 90 0 120" fill="none" stroke="#2EE6D6" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <path d="M20 0C44 90-4 150 20 240s24 150 0 240 12 90 0 120" fill="none" stroke="rgba(93, 175, 160,.14)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <path className="how-path" d="M20 0C44 90-4 150 20 240s24 150 0 240 12 90 0 120" fill="none" stroke="#48C2B4" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
             <Nozzle />
           </svg>
           {/* Horizontal path (desktop). Mirrored in RTL so it always runs from step 1 to step 3. */}
           <svg className="absolute inset-x-0 top-[27px] hidden h-[40px] w-full -translate-y-1/2 overflow-visible rtl:-scale-x-100 lg:block" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 20C120-12 220 52 340 20s200-32 320 0 220 32 340 0" fill="none" stroke="rgba(94,234,255,.14)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-            <path className="how-path" d="M0 20C120-12 220 52 340 20s200-32 320 0 220 32 340 0" fill="none" stroke="#2EE6D6" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <path d="M0 20C120-12 220 52 340 20s200-32 320 0 220 32 340 0" fill="none" stroke="rgba(93, 175, 160,.14)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <path className="how-path" d="M0 20C120-12 220 52 340 20s200-32 320 0 220 32 340 0" fill="none" stroke="#48C2B4" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
             <Nozzle />
           </svg>
 

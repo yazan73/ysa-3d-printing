@@ -8,7 +8,7 @@ import { filaments, printers } from "@/data";
 import { MATERIAL_ORDER } from "@/data/labels";
 import { Seo } from "@/components/Seo";
 import { Button, Chip } from "@/components/ui/Basics";
-import { ProductCard } from "@/components/ui/Cards";
+import { FilamentRow, ProductCard } from "@/components/ui/Cards";
 import { Icon } from "@/components/ui/Icon";
 import { MaterialHelper } from "@/components/ui/MaterialHelper";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
@@ -187,12 +187,12 @@ export function Shop({ kind }: { kind: Kind }) {
           </div>
 
           {/* Results */}
-          <ul className="mt-4 grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-testid="shop-grid">
+          <ul className={kind === "filament" ? "mt-4 grid grid-cols-1 gap-3 lg:gap-4" : "mt-4 grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-6"} data-testid="shop-grid">
             {!ready && list.length === 0 && <Skeletons />}
             <AnimatePresence mode="popLayout" initial={false}>
               {list.map((product) => (
                 <m.li key={product.code} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: duration.sm, ease: ease.luxe }}>
-                  <ProductCard product={product} />
+                  {kind === "filament" ? <FilamentRow product={product} /> : <ProductCard product={product} />}
                 </m.li>
               ))}
             </AnimatePresence>

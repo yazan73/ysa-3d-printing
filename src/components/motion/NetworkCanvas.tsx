@@ -91,7 +91,7 @@ export function NetworkCanvas({ className, convergeOn, density = 1 }: Props) {
           const d2 = dx * dx + dy * dy;
           if (d2 > LINK * LINK) continue;
           const alpha = (1 - Math.sqrt(d2) / LINK) * 0.2;
-          ctx.strokeStyle = `rgba(46,230,214,${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(72, 194, 180,${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -105,7 +105,7 @@ export function NetworkCanvas({ className, convergeOn, density = 1 }: Props) {
           const dy = n.y - pointer.y;
           const d = Math.hypot(dx, dy);
           if (d > 190) continue;
-          ctx.strokeStyle = `rgba(94,234,255,${((1 - d / 190) * 0.42).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(93, 175, 160,${((1 - d / 190) * 0.42).toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(pointer.x, pointer.y);
@@ -121,7 +121,7 @@ export function NetworkCanvas({ className, convergeOn, density = 1 }: Props) {
           if (d > reach) continue;
           const ex = n.x + (target.x - n.x) * pull;
           const ey = n.y + (target.y - n.y) * pull;
-          ctx.strokeStyle = `rgba(46,230,214,${((1 - d / reach) * 0.3 * pull).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(72, 194, 180,${((1 - d / reach) * 0.3 * pull).toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(ex, ey);
@@ -130,7 +130,7 @@ export function NetworkCanvas({ className, convergeOn, density = 1 }: Props) {
       }
       // Nodes
       for (const n of nodes) {
-        ctx.fillStyle = "rgba(46,230,214,0.75)";
+        ctx.fillStyle = "rgba(72, 194, 180,0.75)";
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();

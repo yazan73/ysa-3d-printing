@@ -23,15 +23,15 @@ import { TiltCard } from "@/components/motion/TiltCard";
 import { Skeletons } from "./Shop";
 
 const COLORS = [
-  ["--bg-950", "#05080F", "deepest background"],
-  ["--bg-900", "#070B14", "page"],
-  ["--bg-800", "#0D1422", "section / card"],
-  ["--bg-700", "#152033", "elevated"],
-  ["--teal-400", "#2EE6D6", "primary"],
-  ["--cyan-500", "#16B8E8", "gradient mid"],
-  ["--blue-600", "#2563EB", "gradient end"],
-  ["--orange-500", "#FF7A1A", "accent, max 5%"],
-  ["--orange-300", "#FFB27A", "warm glow"],
+  ["--bg-950", "#121418", "deepest background"],
+  ["--bg-900", "#171A20", "page"],
+  ["--bg-800", "#1D2027", "section / card"],
+  ["--bg-700", "#272b34", "elevated"],
+  ["--teal-400", "#48C2B4", "primary"],
+  ["--cyan-500", "#3A9FAF", "gradient mid"],
+  ["--blue-600", "#3F7AAE", "gradient end"],
+  ["--orange-500", "#F2783A", "accent, max 5%"],
+  ["--orange-300", "#F6AE7E", "warm glow"],
   ["--text-100", "#F2F6FA", "headings"],
   ["--text-300", "#A9B6C8", "body"],
   ["--text-500", "#8190A6", "muted"],
@@ -211,11 +211,11 @@ export function Component() {
                   </Chip>
                 ))}
                 <Chip disabled>{t("ds.states")}</Chip>
-                {["#F4F4F4", "#FF7A1A", "#2EE6D6", "#2563EB"].map((hex, i) => (
+                {["#F4F4F4", "#F2783A", "#48C2B4", "#3F7AAE"].map((hex, i) => (
                   <Swatch key={hex} hex={hex} label={hex} on={swatch === i} onClick={() => setSwatch(i)} />
                 ))}
-                <Spool hex="#FF7A1A" size={64} />
-                <Spool hex="#2EE6D6" size={64} />
+                <Spool hex="#F2783A" size={64} />
+                <Spool hex="#48C2B4" size={64} />
               </div>
             </div>
 
@@ -312,7 +312,7 @@ export function Component() {
             <Demo name="Reveal: drop (spools)" spec="y -38px + rotate, stagger 45ms">
               {(k) => (
                 <div key={k} className="flex gap-3">
-                  {["#FF7A1A", "#2EE6D6", "#2563EB", "#F4F4F4"].map((hex, i) => (
+                  {["#F2783A", "#48C2B4", "#3F7AAE", "#F4F4F4"].map((hex, i) => (
                     <Reveal key={hex} kind="drop" i={i}>
                       <Spool hex={hex} size={48} />
                     </Reveal>

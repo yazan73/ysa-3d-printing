@@ -18,12 +18,15 @@ export const NAV = [
 ] as const;
 
 export function Logo({ size = 36 }: { size?: number }) {
+  // The real YSA mark from the shop's Instagram (brand-src/ysa-mark.png), 766 x 431.
+  const w = Math.round(size * 1.78);
   return (
-    <span className="flex items-center gap-2.5" dir="ltr">
-      <img src="/brand/logo-96.webp" alt="" width={size} height={size} className="rounded-[10px]" />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.125rem] font-bold tracking-[-0.02em] text-ink-100">YSA</span>
-        <span className="mt-[3px] font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-ink-500">3D Printing</span>
+    <span className="flex items-center gap-2" dir="ltr">
+      <img src="/brand/logo-mark.webp" alt="" width={w} height={size} className="block h-auto" style={{ width: w }} />
+      <span className="font-display text-[0.625rem] font-bold uppercase leading-[1.15] tracking-[0.12em] text-teal-400">
+        3D
+        <br />
+        Printing
       </span>
     </span>
   );
