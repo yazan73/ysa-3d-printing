@@ -45,7 +45,7 @@ scripts/            images, og, art, poster, fonts, postbuild, screenshots
 - Accent `--orange-500 #F2783A` is the hot nozzle (logo orange): keep it for single words and small marks. `--orange-300 #F6AE7E` glow.
 - Text `--text-100 #F2F6FA`, `--text-300 #A9B6C8`, `--text-500 #8190A6` (lifted from #6B7A90 for WCAG AA)
 - `--wa #25D366` for WhatsApp only
-- Type: Arabic display Alexandria, body IBM Plex Sans Arabic, calligraphy Aref Ruqaa / Amiri; English display Space Grotesk, body Inter; codes JetBrains Mono. Fluid scale `.t-display` 44→96, `.t-h1` 34→64, `.t-h2` 26→44, `.t-h3` 20→28, body 16→18, caption 13.
+- Type: Cairo (self-hosted variable, Arabic + Latin subsets) for all display and body text in both languages; codes JetBrains Mono; calligraphy Aref Ruqaa / Amiri (design-system page only). Fluid scale `.t-display` 44→96, `.t-h1` 34→64, `.t-h2` 26→44, `.t-h3` 20→28, body 16→18, caption 13.
 - Radius 12 chips, 20 cards, 28 panels, pill buttons. 4px spacing base, 20px mobile gutter, sections 96px mobile / 160px desktop.
 - Elevation: coloured glow + 1px gradient border (`.gborder`). No grey drop shadows.
 - Motifs: layer lines (`.layers`, `.divider`), build-plate grid (`.plate`), nozzle dot (`.nozzle`), low-poly network (hero and final CTA only), metallic type (`.metal`).

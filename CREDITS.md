@@ -76,3 +76,7 @@ Official product images from each manufacturer, used only to identify the produc
 ## Fonts
 
 Self-hosted, all under the SIL Open Font License 1.1: Alexandria, IBM Plex Sans Arabic, Aref Ruqaa, Amiri, Space Grotesk, Inter, JetBrains Mono.
+
+## Fonts
+
+- Cairo (variable, Arabic + Latin), SIL Open Font License 1.1, https://github.com/Gue3bara/Cairo (files from the @fontsource-variable/cairo package). JetBrains Mono, Aref Ruqaa and Amiri: SIL OFL 1.1.

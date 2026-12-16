@@ -8,25 +8,16 @@
    Fonts: self-hosted, subset by script. Latin text always falls to the Latin
    family and Arabic text to the Arabic family thanks to unicode-range.
    ========================================================================== */
+/* Cairo (SIL OFL 1.1), the site font in both languages, variable 200-1000 */
 @font-face {
-  font-family: "Alexandria"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("/fonts/alexandria-arabic.woff2") format("woff2");
+  font-family: "Cairo"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url("/fonts/cairo-arabic.woff2") format("woff2");
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 @font-face {
-  font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("/fonts/plex-arabic-400.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url("/fonts/plex-arabic-500.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600 700; font-display: swap;
-  src: url("/fonts/plex-arabic-600.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  font-family: "Cairo"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url("/fonts/cairo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Aref Ruqaa"; font-style: normal; font-weight: 700; font-display: swap;
@@ -37,16 +28,6 @@
   font-family: "Amiri"; font-style: normal; font-weight: 700; font-display: swap;
   src: url("/fonts/amiri-700.woff2") format("woff2");
   unicode-range: U+0600-06FF, U+0750-077F, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
-  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
@@ -94,9 +75,9 @@
    Type scale
    ========================================================================== */
 @layer components {
-  .t-display { font-size: var(--fs-display); line-height: calc(1.08 + var(--lh-shift) * 1.4); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; }
-  .t-h1 { font-size: var(--fs-h1); line-height: calc(1.1 + var(--lh-shift) * 1.3); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; }
-  .t-h2 { font-size: var(--fs-h2); line-height: calc(1.15 + var(--lh-shift) * 1.2); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; }
+  .t-display { font-size: var(--fs-display); line-height: calc(1.08 + var(--lh-shift) * 1.4); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.015em; }
+  .t-h1 { font-size: var(--fs-h1); line-height: calc(1.1 + var(--lh-shift) * 1.3); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+  .t-h2 { font-size: var(--fs-h2); line-height: calc(1.15 + var(--lh-shift) * 1.2); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.005em; }
   .t-h3 { font-size: var(--fs-h3); line-height: calc(1.25 + var(--lh-shift)); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
   .t-body { font-size: var(--fs-body); line-height: calc(1.6 + var(--lh-shift)); }
   .t-caption { font-size: var(--fs-caption); line-height: calc(1.45 + var(--lh-shift)); }

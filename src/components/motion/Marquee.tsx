@@ -26,8 +26,9 @@ export function Marquee({ children, seconds = 34, reverse, className }: Props) {
     const anim = el.animate([{ transform: from }, { transform: to }], { duration: seconds * 1000, iterations: Infinity, easing: "linear" });
 
     let visible = true;
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+    const io = new IntersectionObserver((entries) => {
+      // Use the newest entry: fast scrolls can batch an enter and a leave.
+      visible = entries[entries.length - 1].isIntersecting;
       if (visible) anim.play();
       else anim.pause();
     });
@@ -36,6 +37,7 @@ export function Marquee({ children, seconds = 34, reverse, className }: Props) {
     let lastY = window.scrollY;
     let lastT = performance.now();
     let boost = 0;
+    let lastRate = 1;
     let raf = 0;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
@@ -49,7 +51,15 @@ export function Marquee({ children, seconds = 34, reverse, className }: Props) {
       lastY = window.scrollY;
       lastT = now;
       boost += (Math.min(velocity * 2.2, 5) - boost) * 0.08;
-      anim.playbackRate = 1 + boost;
+      // Writing playbackRate every frame cancelled the pending play() in
+      // Chrome, so the row stayed paused until something else restarted it.
+      // updatePlaybackRate keeps it running; skip tiny changes.
+      const rate = 1 + boost;
+      if (Math.abs(rate - lastRate) > 0.02) {
+        lastRate = rate;
+        if (anim.updatePlaybackRate) anim.updatePlaybackRate(rate);
+        else anim.playbackRate = rate;
+      }
     };
     if (tier === "full") raf = requestAnimationFrame(loop);
     return () => {

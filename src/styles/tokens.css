@@ -32,8 +32,8 @@
   --grad-logo: linear-gradient(120deg, #9be6d9, #48c2b4 30%, #3a9faf 58%, #f2783a 100%);
 
   /* Type */
-  --font-display: "Space Grotesk", "Alexandria", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Cairo", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Cairo", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-calli: "Aref Ruqaa", "Amiri", "Alexandria", serif;
 

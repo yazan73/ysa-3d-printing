@@ -7,14 +7,10 @@ const OUT = path.resolve("public/fonts");
 const CDN = "https://cdn.jsdelivr.net/fontsource/fonts";
 // [output name, fontsource path]
 const FILES = [
-  ["alexandria-arabic.woff2", "alexandria:vf@latest/arabic-wght-normal.woff2"],
-  ["plex-arabic-400.woff2", "ibm-plex-sans-arabic@latest/arabic-400-normal.woff2"],
-  ["plex-arabic-500.woff2", "ibm-plex-sans-arabic@latest/arabic-500-normal.woff2"],
-  ["plex-arabic-600.woff2", "ibm-plex-sans-arabic@latest/arabic-600-normal.woff2"],
+  ["cairo-arabic.woff2", "cairo:vf@latest/arabic-wght-normal.woff2"],
+  ["cairo-latin.woff2", "cairo:vf@latest/latin-wght-normal.woff2"],
   ["aref-ruqaa-700.woff2", "aref-ruqaa@latest/arabic-700-normal.woff2"],
   ["amiri-700.woff2", "amiri@latest/arabic-700-normal.woff2"],
-  ["space-grotesk-latin.woff2", "space-grotesk:vf@latest/latin-wght-normal.woff2"],
-  ["inter-latin.woff2", "inter:vf@latest/latin-wght-normal.woff2"],
   ["jetbrains-mono-latin.woff2", "jetbrains-mono:vf@latest/latin-wght-normal.woff2"],
 ];
 

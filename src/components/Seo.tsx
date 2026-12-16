@@ -30,17 +30,8 @@ export function Seo({ title, description, path, image = DEFAULT_OG, imageAlt, ty
       <link rel="alternate" hrefLang="ar" href={canonical("ar", path)} />
       <link rel="alternate" hrefLang="en" href={canonical("en", path)} />
       <link rel="alternate" hrefLang="x-default" href={canonical("ar", path)} />
-      {/* Only the two fonts used above the fold are preloaded */}
-      {lang === "ar" ? (
-        <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      ) : (
-        <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      )}
-      {lang === "ar" ? (
-        <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      ) : (
-        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      )}
+      {/* One variable font (Cairo) for the whole site: preload the subset this language needs first */}
+      <link rel="preload" href={lang === "ar" ? "/fonts/cairo-arabic.woff2" : "/fonts/cairo-latin.woff2"} as="font" type="font/woff2" crossOrigin="anonymous" />
       <meta property="og:site_name" content={site.name} />
       <meta property="og:type" content={type} />
       <meta property="og:title" content={title} />
