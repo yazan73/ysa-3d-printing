@@ -24,6 +24,66 @@ export function Spool({ hex, size, className, style }: { hex: string; size?: num
   );
 }
 
+function ColorDots({ product, max = 7 }: { product: Product; max?: number }) {
+  const { t, tl } = useT();
+  const colors = product.colors ?? [];
+  return (
+    <ul className="mt-3 flex flex-wrap items-center gap-1.5" aria-label={t("filaments.colors")}>
+      {colors.slice(0, max).map((c) => (
+        <li key={c.hex + c.name.en} className="h-5 w-5 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,.2)]" style={{ background: c.hex }} title={tl(c.name)} role="img" aria-label={tl(c.name)} />
+      ))}
+      {colors.length > max && (
+        <li className="t-caption text-ink-500">
+          <bdi dir="ltr">+{colors.length - max}</bdi>
+        </li>
+      )}
+    </ul>
+  );
+}
+
+/**
+ * Filament as a horizontal row (spool on the start side, details beside it),
+ * so the list reads top to bottom, one filament under another.
+ */
+export function FilamentRow({ product, className }: { product: Product; className?: string }) {
+  const { t, tl, lang } = useT();
+  return (
+    <article className={cx("card gborder group relative flex h-full items-stretch gap-3 p-2.5 sm:gap-5 sm:p-3", className)} data-testid="product-card" data-code={product.code}>
+      <TLink to={`/product/${product.code}`} wipe={false} className="relative block w-24 shrink-0 self-start rounded-2xl sm:w-36 sm:self-center" data-cursor="view" aria-label={tl(product.name)}>
+        <div className="stage-dark plate grid aspect-square w-full place-items-center rounded-2xl">
+          <m.div layoutId={`media-${product.code}`} className="w-[66%]">
+            <Spool hex={product.colors?.[0]?.hex ?? "#48C2B4"} className="w-full transition-transform duration-lg ease-luxe group-hover:rotate-[24deg]" />
+          </m.div>
+        </div>
+      </TLink>
+
+      <div className="flex min-w-0 flex-1 flex-col py-1 pe-1 sm:flex-row sm:items-center sm:gap-6">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="t-mono text-ink-500">
+              <bdi dir="ltr">{product.brand}</bdi>
+              {product.material && <span className="text-teal-400"> · {product.material}</span>}
+            </p>
+            <CodeBadge code={product.code} />
+          </div>
+          <h3 className="mt-1 font-display text-[1.0625rem] font-bold leading-snug text-ink-100 sm:text-[1.25rem]">
+            <TLink to={`/product/${product.code}`} wipe={false} className="transition-colors duration-sm hover:text-teal-400">
+              <bdi>{tl(product.name)}</bdi>
+            </TLink>
+          </h3>
+          <ColorDots product={product} max={8} />
+        </div>
+        <div className="mt-auto flex items-center gap-2 pt-3 sm:mt-0 sm:w-52 sm:shrink-0 sm:pt-0">
+          <WhatsAppLink kind="product" message={productMessage(product, lang)} size="sm" block className="flex-1">
+            {t("cta.ask_price")}
+          </WhatsAppLink>
+          <AddToList item={{ code: product.code, name: product.name, kind: product.category }} className="!bg-bg-950/70" />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function ProductCard({ product, className, sizes }: { product: Product; className?: string; sizes?: string }) {
   const { t, tl, lang } = useT();
   const isPrinter = product.category === "printer";
@@ -40,7 +100,7 @@ export function ProductCard({ product, className, sizes }: { product: Product; c
         ) : (
           <div className="stage-dark plate grid aspect-[4/3] place-items-center">
             <m.div layoutId={`media-${product.code}`} className="w-[46%]">
-              <Spool hex={product.colors?.[0]?.hex ?? "#2EE6D6"} className="w-full transition-transform duration-lg ease-luxe group-hover:rotate-[24deg]" />
+              <Spool hex={product.colors?.[0]?.hex ?? "#48C2B4"} className="w-full transition-transform duration-lg ease-luxe group-hover:rotate-[24deg]" />
             </m.div>
           </div>
         )}
@@ -68,12 +128,7 @@ export function ProductCard({ product, className, sizes }: { product: Product; c
             ))}
           </ul>
         ) : (
-          <ul className="mt-3 flex flex-wrap items-center gap-1.5" aria-label={t("filaments.colors")}>
-            {(product.colors ?? []).slice(0, 7).map((c) => (
-              <li key={c.hex + c.name.en} className="h-5 w-5 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,.2)]" style={{ background: c.hex }} title={tl(c.name)} role="img" aria-label={tl(c.name)} />
-            ))}
-            {(product.colors?.length ?? 0) > 7 && <li className="t-caption text-ink-500">+{(product.colors?.length ?? 0) - 7}</li>}
-          </ul>
+<ColorDots product={product} />
         )}
         <div className="mt-auto pt-4">
           <WhatsAppLink kind="product" message={productMessage(product, lang)} size="sm" block>

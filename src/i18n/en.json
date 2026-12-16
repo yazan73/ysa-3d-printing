@@ -17,6 +17,7 @@
     "quick": "Quick actions"
   },
   "cta": {
+    "order_bar": "Order",
     "order_print": "Order a print",
     "shop_printers": "Shop printers",
     "ask_price": "Ask for price",

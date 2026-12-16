@@ -10,7 +10,7 @@ import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { NetworkCanvas } from "@/components/motion/NetworkCanvas";
 import { Reveal } from "@/components/motion/Reveal";
-import { Logo, NAV } from "./Header";
+import { NAV } from "./Header";
 
 /**
  * Final CTA + footer, shown at the end of every page.
@@ -94,7 +94,7 @@ export function Footer({ index }: { index?: string }) {
 
       <div className="shell grid gap-10 pb-[calc(var(--bar-h)+40px)] pt-12 md:grid-cols-[1.4fr_1fr_1fr] md:pb-12">
         <div>
-          <Logo size={40} />
+          <img src="/brand/logo-lockup.webp" alt={site.name} width={200} height={156} loading="lazy" decoding="async" className="-ms-2 block h-auto w-[200px]" />
           <p className="mt-4 max-w-[36ch] text-[0.9375rem] text-ink-500">{t("footer.about")}</p>
           <LanguageToggle className="mt-5" />
         </div>

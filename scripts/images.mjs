@@ -105,17 +105,17 @@ async function processSvg(file, key, manifest) {
 const PLACEHOLDER_LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2EE6D6"/><stop offset=".45" stop-color="#16B8E8"/><stop offset="1" stop-color="#2563EB"/>
+      <stop offset="0" stop-color="#48C2B4"/><stop offset=".45" stop-color="#3A9FAF"/><stop offset="1" stop-color="#3F7AAE"/>
     </linearGradient>
     <clipPath id="hex"><path d="M256 62 424 159v194L256 450 88 353V159Z"/></clipPath>
   </defs>
-  <rect width="512" height="512" rx="116" fill="#070B14"/>
+  <rect width="512" height="512" rx="116" fill="#171A20"/>
   <g clip-path="url(#hex)" fill="url(#g)">
     ${Array.from({ length: 19 }, (_, i) => `<rect x="80" y="${62 + i * 21}" width="352" height="13" rx="2"/>`).join("")}
   </g>
-  <path d="M256 256 424 159M256 256 88 159M256 256v194" stroke="#070B14" stroke-width="15" stroke-linecap="round" fill="none"/>
-  <circle cx="256" cy="256" r="34" fill="#FF7A1A" opacity=".25"/>
-  <circle cx="256" cy="256" r="19" fill="#FF7A1A"/>
+  <path d="M256 256 424 159M256 256 88 159M256 256v194" stroke="#171A20" stroke-width="15" stroke-linecap="round" fill="none"/>
+  <circle cx="256" cy="256" r="34" fill="#F2783A" opacity=".25"/>
+  <circle cx="256" cy="256" r="19" fill="#F2783A"/>
 </svg>`;
 
 function ico(png) {
@@ -136,7 +136,7 @@ function ico(png) {
 
 async function brand() {
   await mkdir(BRAND, { recursive: true });
-  const logo = path.join(BRAND, "ysa-logo.png");
+  const logo = path.join(BRAND, "ysa-logo.png"); // 512px transparent YSA mark
   let placeholder = false;
   if (!existsSync(logo)) {
     placeholder = true;
@@ -148,7 +148,7 @@ async function brand() {
   await src.clone().resize(96, 96, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 90 }).toFile(path.join(BRAND, "logo-96.webp"));
   await src.clone().resize(320, 320, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 90 }).toFile(path.join(BRAND, "logo-320.webp"));
   const onDark = (size, pad) =>
-    sharp({ create: { width: size, height: size, channels: 4, background: "#070B14" } })
+    sharp({ create: { width: size, height: size, channels: 4, background: "#1D2027" } })
       .png()
       .toBuffer()
       .then(async (bg) => {
@@ -159,6 +159,12 @@ async function brand() {
   await writeFile(path.join(BRAND, "icon-192.png"), await onDark(192, 16));
   await writeFile(path.join(BRAND, "icon-512.png"), await onDark(512, 44));
   await writeFile(path.join(BRAND, "icon-maskable-512.png"), await onDark(512, 96));
+  // Real logo taken from the shop's Instagram profile picture (brand-src/, made
+  // transparent by colour-to-alpha against the post background #1D2027).
+  const mark = path.resolve("brand-src/ysa-mark.png");
+  const lockup = path.resolve("brand-src/ysa-lockup.png");
+  if (existsSync(mark)) await sharp(mark).resize({ height: 80 }).webp({ quality: 80, alphaQuality: 75 }).toFile(path.join(BRAND, "logo-mark.webp"));
+  if (existsSync(lockup)) await sharp(lockup).resize({ width: 400 }).webp({ quality: 76, alphaQuality: 70 }).toFile(path.join(BRAND, "logo-lockup.webp"));
   await writeFile(path.resolve("public/favicon.ico"), ico(await sharp(logo).resize(32, 32, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()));
   return placeholder;
 }

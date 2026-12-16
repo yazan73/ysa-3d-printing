@@ -111,7 +111,7 @@
 
   /* Metallic gradient display type with a rare white sheen sweep */
   .metal {
-    background-image: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.9) 50%, transparent 58%), linear-gradient(120deg, #7df3e8, #2ee6d6 20%, #16b8e8 55%, #5b8ff5);
+    background-image: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.9) 50%, transparent 58%), var(--grad-logo);
     background-size: 300% 100%, 100% 100%;
     background-position: 160% 0, 0 0;
     background-repeat: no-repeat;
@@ -160,7 +160,7 @@
 
   /* Product "stage": a lit plinth so every product photo sits in the same light */
   .stage { position: relative; isolation: isolate; overflow: hidden; border-radius: 16px; background: radial-gradient(120% 90% at 50% 18%, #f4f9fb 0%, #dfeaf0 48%, #b9cbd6 100%); }
-  .stage::after { content: ""; position: absolute; inset-inline: 12%; bottom: 7%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(7, 11, 20, 0.34), transparent); z-index: 0; filter: blur(2px); }
+  .stage::after { content: ""; position: absolute; inset-inline: 12%; bottom: 7%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(23, 26, 32, 0.34), transparent); z-index: 0; filter: blur(2px); }
   .stage img { position: relative; z-index: 1; mix-blend-mode: multiply; }
   .stage-dark { position: relative; isolation: isolate; overflow: hidden; border-radius: 16px; background: radial-gradient(90% 70% at 50% 30%, rgb(var(--teal-400) / 0.16), transparent 70%), rgb(var(--bg-950)); }
 
@@ -346,8 +346,8 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
     radial-gradient(circle, rgb(var(--bg-950)) 0 7%, #1a2740 7.5% 17%, rgb(var(--bg-950)) 17.5% 19%, transparent 19.5%),
     repeating-radial-gradient(circle, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 4.5%),
     conic-gradient(from 215deg, rgba(255, 255, 255, 0.38), transparent 22%, rgba(0, 0, 0, 0.32) 50%, transparent 78%, rgba(255, 255, 255, 0.38)),
-    var(--c, #2ee6d6);
-  box-shadow: 0 0 0 3px #101a2c, 0 0 0 4px rgba(94, 234, 255, 0.16), 0 14px 26px -12px rgba(0, 0, 0, 0.9);
+    var(--c, #48c2b4);
+  box-shadow: 0 0 0 3px #101a2c, 0 0 0 4px rgba(93, 175, 160, 0.16), 0 14px 26px -12px rgba(0, 0, 0, 0.9);
 }
 
 /* Idea to Object: static by default, stage mode once the choreography loads */

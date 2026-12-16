@@ -39,9 +39,10 @@ scripts/            images, og, art, poster, fonts, postbuild, screenshots
 
 ## Design tokens (src/styles/tokens.css)
 
-- Surfaces `--bg-950 #05080F`, `--bg-900 #070B14`, `--bg-800 #0D1422`, `--bg-700 #152033`, hairline `--line rgba(94,234,255,.10)`
-- Brand `--teal-400 #2EE6D6`, `--cyan-500 #16B8E8`, `--blue-600 #2563EB`; gradient `120deg teal, cyan 45%, blue`
-- Accent `--orange-500 #FF7A1A` is the hot nozzle: at most 5% of any screen. `--orange-300 #FFB27A` glow.
+- Identity source: the shop's Instagram (logo + posts). Real logo in `brand-src/` (mark + lockup), built to `public/brand/` by `npm run images`.
+- Surfaces `--bg-950 #121418`, `--bg-900 #171A20`, `--bg-800 #1D2027` (the Instagram post background), `--bg-700 #272B34`, hairline `--line rgba(93,175,160,.10)`
+- Brand `--teal-400 #48C2B4`, `--cyan-500 #3A9FAF`, `--blue-600 #3F7AAE`; button gradient `--grad-brand` (light teal to steel blue, dark text); headings `.metal` use `--grad-logo` (teal into orange, like the logo letters)
+- Accent `--orange-500 #F2783A` is the hot nozzle (logo orange): keep it for single words and small marks. `--orange-300 #F6AE7E` glow.
 - Text `--text-100 #F2F6FA`, `--text-300 #A9B6C8`, `--text-500 #8190A6` (lifted from #6B7A90 for WCAG AA)
 - `--wa #25D366` for WhatsApp only
 - Type: Arabic display Alexandria, body IBM Plex Sans Arabic, calligraphy Aref Ruqaa / Amiri; English display Space Grotesk, body Inter; codes JetBrains Mono. Fluid scale `.t-display` 44→96, `.t-h1` 34→64, `.t-h2` 26→44, `.t-h3` 20→28, body 16→18, caption 13.

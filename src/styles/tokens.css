@@ -2,21 +2,23 @@
    YSA design tokens. Colours are stored as "R G B" so Tailwind can add alpha.
    Hex values are noted next to each one. Change a colour here and it changes
    everywhere.
+   Palette taken from the shop's Instagram identity (logo + posts, Dec 2026):
+   charcoal #1D2027 background, muted teal, petrol blue, burnt orange.
    ========================================================================== */
 :root {
   /* Surfaces */
-  --bg-950: 5 8 15;        /* #05080F deepest background */
-  --bg-900: 7 11 20;       /* #070B14 page */
-  --bg-800: 13 20 34;      /* #0D1422 section / card */
-  --bg-700: 21 32 51;      /* #152033 elevated */
-  --line: rgba(94, 234, 255, 0.1); /* hairlines / grid */
+  --bg-950: 18 20 24;        /* #121418 deepest background */
+  --bg-900: 23 26 32;       /* #171A20 page */
+  --bg-800: 29 32 39;      /* #1D2027 section / card */
+  --bg-700: 39 43 52;      /* #272b34 elevated */
+  --line: rgba(93, 175, 160, 0.1); /* hairlines / grid */
 
   /* Brand */
-  --teal-400: 46 230 214;  /* #2EE6D6 primary */
-  --cyan-500: 22 184 232;  /* #16B8E8 gradient mid */
-  --blue-600: 37 99 235;   /* #2563EB gradient end */
-  --orange-500: 255 122 26;/* #FF7A1A accent: the hot nozzle. Max 5% of a screen */
-  --orange-300: 255 178 122;/* #FFB27A warm glow */
+  --teal-400: 72 194 180;  /* #48C2B4 primary */
+  --cyan-500: 58 159 175;  /* #3A9FAF gradient mid */
+  --blue-600: 63 122 174;   /* #3F7AAE gradient end */
+  --orange-500: 242 120 58;/* #F2783A accent: the hot nozzle. Max 5% of a screen */
+  --orange-300: 246 174 126;/* #F6AE7E warm glow */
 
   /* Text */
   --text-100: 242 246 250; /* #F2F6FA headings */
@@ -25,7 +27,9 @@
 
   --wa: 37 211 102;        /* #25D366 WhatsApp only */
 
-  --grad-brand: linear-gradient(120deg, #2ee6d6, #16b8e8 45%, #2563eb);
+  --grad-brand: linear-gradient(120deg, #5fd0c1, #48b4b6 45%, #4f8fc0);
+  /* Logo letters: teal into the hot-nozzle orange */
+  --grad-logo: linear-gradient(120deg, #9be6d9, #48c2b4 30%, #3a9faf 58%, #f2783a 100%);
 
   /* Type */
   --font-display: "Space Grotesk", "Alexandria", system-ui, "Segoe UI", Tahoma, sans-serif;

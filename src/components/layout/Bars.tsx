@@ -47,7 +47,7 @@ export function StickyBottomBar() {
       <div className="flex h-[var(--bar-h)] items-center gap-2 px-3">
         <TLink to="/order" className={btn("primary", "sm", "min-w-0 flex-1 !px-3")}>
           <Icon name="cube" size={18} />
-          <span className="truncate">{t("cta.order_print")}</span>
+          <span className="truncate">{t("cta.order_bar")}</span>
         </TLink>
         <TLink to="/printers" className={btn("glass", "sm", "!px-4")}>
           <Icon name="shop" size={18} />
