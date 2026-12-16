@@ -76,8 +76,17 @@ export default function ScrollEngine() {
     document.fonts?.ready.then(() => refreshSoon(60)).catch(() => {});
     window.addEventListener("load", onLoad);
     window.addEventListener("orientationchange", onLoad);
+    // A full refresh re-measures every trigger and pin (100 to 200 ms on a
+    // phone). Lazy images load as each section scrolls in, and their boxes are
+    // already sized, so only refresh when an image really changed the page
+    // height. Refreshing on every load froze the scroll at each new section.
+    let lastHeight = document.documentElement.scrollHeight;
     const onImg = (e: Event) => {
-      if ((e.target as HTMLElement)?.tagName === "IMG") refreshSoon(250);
+      if ((e.target as HTMLElement)?.tagName !== "IMG") return;
+      const h = document.documentElement.scrollHeight;
+      if (Math.abs(h - lastHeight) < 2) return;
+      lastHeight = h;
+      refreshSoon(250);
     };
     document.addEventListener("load", onImg, true);
     return () => {
