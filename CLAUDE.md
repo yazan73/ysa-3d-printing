@@ -85,4 +85,10 @@ scripts/            images, og, art, poster, fonts, postbuild, screenshots
 - Do not add react-router `future` flags: `v7_partialHydration` breaks hydration here (the page renders twice).
 - `localStorage` only through `lib/storage.ts` (never throws).
 
+## Order tracker (/orders, private)
+
+- `public/orders/` (plain JS page) + `netlify/functions/orders.mts` (API, Netlify Blobs). Not part of the React site, never linked from it, not in the sitemap.
+- yazan and yousef each have a secret link (`/orders/#k=...`). The repo is public: only key hashes live here. Never commit a key, an order, a customer name or the print rates.
+- Deploy previews use separate `-test` stores. Test: `npx playwright test orders`.
+
 ## Ask before adding any dependency outside the stack.

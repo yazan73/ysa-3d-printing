@@ -1,0 +1,112 @@
+import { test, expect, type Browser } from "@playwright/test";
+import { startOrders, TEST_KEYS } from "./orders-server";
+
+let app: Awaited<ReturnType<typeof startOrders>>;
+test.beforeAll(async () => { app = await startOrders(); });
+test.afterAll(async () => { await app.stop(); });
+
+async function open(browser: Browser, who: keyof typeof TEST_KEYS, viewport = { width: 375, height: 760 }) {
+  const ctx = await browser.newContext({ viewport, locale: "ar-SY" });
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(`${app.url}/orders/#k=${TEST_KEYS[who]}`);
+  await expect(page.getByRole("button", { name: "طلب جديد", exact: true })).toBeVisible();
+  expect(page.url()).not.toContain("k=");
+  return { page, errors };
+}
+
+test("an order goes from yousef to yazan and back without mixing with another", async ({ browser }) => {
+  const image = "public/brand/ysa-logo.png";
+  const yousef = await open(browser, "yousef");
+  const y = yousef.page;
+  for (const [name, what] of [["أحمد", "ميدالية مفاتيح عليها لوغو المحل، لونين\nبدو ياهن قبل الخميس"], ["سارة", "ستاند موبايل زهري"]]) {
+    await y.getByRole("button", { name: "طلب جديد", exact: true }).click();
+    await y.getByLabel("اسم الزبون").fill(name);
+    await y.getByLabel(/شو بدو/).fill(what);
+    if (name === "أحمد") {
+      await y.getByLabel("رقم الزبون").fill("0912345678");
+      await y.locator("#order input[type=file]").setInputFiles(image);
+      await y.screenshot({ path: "shots/orders-new.png" });
+    }
+    await y.getByRole("button", { name: "ابعت الطلب" }).click();
+    await expect(y.getByRole("link", { name: /خبّر يزن/ })).toHaveAttribute("href", new RegExp(encodeURIComponent(name)));
+    await y.getByRole("button", { name: "رجوع" }).click();
+  }
+
+  const yazan = await open(browser, "yazan");
+  const z = yazan.page;
+  await expect(z.locator(".card")).toHaveCount(2);
+  await z.screenshot({ path: "shots/orders-list.png" });
+  await z.getByPlaceholder(/دوّر/).fill("احمد");
+  await expect(z.locator(".card")).toHaveCount(1);
+  await z.locator(".card").click();
+  await z.getByRole("button", { name: "احسبها" }).click();
+  await z.getByLabel("ساعات الطباعة").fill("2");
+  await z.getByLabel("سعر الساعة").fill("50");
+  await z.getByLabel("الغرامات").fill("10");
+  await z.getByLabel("سعر الغرام").fill("5");
+  await expect(z.locator("#price")).toHaveValue("150");
+  await z.locator("#say").fill("هي التصميم، خلّي الزبون يشوف الألوان");
+  const big = Buffer.alloc(8_000_000, 7);
+  await z.locator("#order input[type=file]").setInputFiles([{ name: "medal.3mf", mimeType: "", buffer: big }, { name: "design.png", mimeType: "image/png", buffer: await (await import("node:fs/promises")).readFile(image) }]);
+  await z.screenshot({ path: "shots/orders-reply.png", fullPage: true });
+  await z.getByRole("button", { name: "ابعت التصميم ليوسف" }).click();
+  await expect(z.locator("#info")).toContainText("الدور على يوسف");
+
+  // The 3D file comes back whole, and stays private.
+  const href = await z.locator("a.file").getAttribute("href");
+  const got = await z.request.get(app.url + href);
+  expect((await got.body()).equals(big)).toBe(true);
+  expect((await (await browser.newContext()).request.get(app.url + href)).status()).toBe(401);
+
+  await y.reload();
+  const card = y.locator(".card", { hasText: "أحمد" });
+  await expect(card.getByRole("img", { name: "في جديد" })).toBeVisible();
+  await card.click();
+  await expect(y.locator("#feed")).toContainText("150 ليرة جديدة");
+  await expect(y.getByRole("link", { name: /احكي مع الزبون/ })).toHaveAttribute("href", /wa\.me\/963912345678/);
+  await y.screenshot({ path: "shots/orders-review.png", fullPage: true });
+  await y.getByRole("button", { name: "بدو تعديل" }).click();
+  await expect(y.locator("#toast")).toContainText("اكتب شو بدو يعدّل");
+
+  // yazan writes at the same time: yousef's draft must survive the update.
+  await y.locator("#say").fill("الزبون موافق");
+  await z.locator("#say").fill("كمان ملاحظة");
+  await z.getByRole("button", { name: "ابعت ملاحظة بس" }).click();
+  await expect(z.locator("#feed")).toContainText("كمان ملاحظة");
+  await y.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(y.locator("#feed")).toContainText("كمان ملاحظة");
+  await expect(y.locator("#say")).toHaveValue("الزبون موافق");
+  await y.getByRole("button", { name: "الزبون وافق", exact: true }).click();
+  await expect(y.locator("#info")).toContainText("الدور على يزن");
+
+  // A stale screen can't overwrite the new status.
+  await z.getByLabel("غيّر حالة الطلب").selectOption("cancelled");
+  await expect(z.locator("#toast")).toContainText("تغيّرت");
+  await z.getByRole("button", { name: "خلصت الطباعة" }).click();
+  await expect(z.locator("#info")).toContainText("جاهز للتسليم");
+
+  await z.getByRole("button", { name: "رجوع" }).click();
+  await z.getByPlaceholder(/دوّر/).fill("سارة");
+  await z.locator(".card").click();
+  await expect(z.locator("#feed")).not.toContainText("150");
+  for (const p of [y, z]) expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  const pc = await open(browser, "yazan", { width: 1280, height: 760 });
+  await pc.page.locator(".card").first().click();
+  await expect(pc.page.locator("#info")).toBeVisible();
+  await pc.page.screenshot({ path: "shots/orders-pc.png" });
+  expect([...yousef.errors, ...yazan.errors, ...pc.errors]).toEqual([]);
+});
+
+test("orders are closed to everyone else, and two orders at once get two numbers", async ({ browser }) => {
+  const stranger = await browser.newContext();
+  expect((await stranger.request.get(`${app.url}/api/orders/list`)).status()).toBe(401);
+  expect((await stranger.request.post(`${app.url}/api/orders/login`, { data: { key: "nope" } })).status()).toBe(401);
+  const { page } = await open(browser, "yousef");
+  const made = await page.evaluate(() => Promise.all(["race-order-1", "race-order-2", "race-order-2"].map((id) =>
+    fetch("/api/orders/order", { method: "POST", body: JSON.stringify({ id, customer: id, what: "x" }) }).then((r) => r.json()))));
+  expect(made[0].num).not.toBe(made[1].num);
+  expect(made[2].num).toBe(made[1].num);
+});

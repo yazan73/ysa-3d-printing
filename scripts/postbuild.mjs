@@ -18,7 +18,7 @@ async function pages(dir, base = "") {
   const out = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    if (["assets", "images", "fonts", "brand"].includes(entry.name)) continue;
+    if (["assets", "images", "fonts", "brand", "orders"].includes(entry.name)) continue;
     const rel = `${base}/${entry.name}`;
     if (existsSync(path.join(dir, entry.name, "index.html"))) out.push(rel);
     out.push(...(await pages(path.join(dir, entry.name), rel)));
