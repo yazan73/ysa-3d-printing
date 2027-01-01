@@ -28,6 +28,12 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("ysa-orders:" + k)) ?? d; } catch { return d; } },
   set(k, v) { try { v == null ? localStorage.removeItem("ysa-orders:" + k) : localStorage.setItem("ysa-orders:" + k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
+// This tab's person. A new tab starts as whoever used their link last on this device.
+const tabWho = {
+  get() { try { const w = sessionStorage.getItem("ysa-orders:who"); if (w) return w; } catch { /* private mode */ } return store.get("who", null); },
+  set(w) { try { sessionStorage.setItem("ysa-orders:who", w); } catch { /* private mode */ } },
+};
+const mine = (k) => `${state.who}:${k}`;
 const uid = () => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
 // Values always go in as text, never as markup.
@@ -66,6 +72,8 @@ function toast(text) {
 
 async function api(path, opts = {}) {
   let res;
+  const who = state.who ?? tabWho.get();
+  if (who && path !== "login") opts = { ...opts, headers: { ...opts.headers, "X-Order-Who": who } };
   try { res = await fetch("/api/orders/" + path, opts); } catch { throw new Error("النت مقطوع أو ضعيف. ما ضاع شي، جرّب مرة تانية."); }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path !== "login") { state.who = null; login(); throw new Error("افتح رابطك الخاص من جديد."); }
@@ -163,8 +171,8 @@ const wa = (text, label, phone) => h("a.btn.wa", { href: waLink(text, phone), ta
 
 /* ---------- list ---------- */
 const turnOf = (o) => STATUS[o.status].turn ?? null;
-const isNew = (o) => o.lastBy !== state.who && (store.get("seen", {})[o.id] ?? 0) < o.updated;
-function seen(o) { const s = store.get("seen", {}); s[o.id] = o.updated; store.set("seen", s); }
+const isNew = (o) => o.lastBy !== state.who && (store.get(mine("seen"), {})[o.id] ?? 0) < o.updated;
+function seen(o) { const s = store.get(mine("seen"), {}); s[o.id] = o.updated; store.set(mine("seen"), s); }
 const norm = (s) => s.toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[\u064B-\u0652]/g, "");
 
 function listView() {
@@ -212,7 +220,7 @@ function shell() {
 
 /* ---------- order form (new + edit) ---------- */
 function form(o) {
-  const key = o ? null : "draft:new";
+  const key = o ? null : mine("draft:new");
   const d = o ?? store.get(key, {});
   const id = d.id ?? uid();
   const field = (name, label, props = {}, tag = "input") => h("label", {}, label, h(tag, { name, id: "f-" + name, value: d[name] ?? "", dir: "auto", ...props }));
@@ -274,7 +282,7 @@ function info(o) {
 }
 function orderView(sent) {
   const o = state.order, box = document.getElementById("order");
-  const draft = "draft:" + o.id;
+  const draft = mine("draft:" + o.id);
   const files = picker();
   const text = h("textarea", { id: "say", rows: 2, dir: "auto", placeholder: `ملاحظة على طلب ${o.customer}`, "aria-label": "ملاحظة", maxLength: 3000, value: store.get(draft, ""), oninput: () => store.set(draft, text.value || null) });
   const price = state.who === "yazan" ? h("input", { id: "price", inputMode: "decimal", dir: "ltr", "aria-label": "الكلفة بالليرة الجديدة", placeholder: "الكلفة بالليرة الجديدة" }) : null;
@@ -353,8 +361,9 @@ function merge(o) {
 async function refresh(force) {
   const data = await api("list?v=" + (force ? "" : state.version));
   if (data.same) return;
-  state.who = data.who; state.orders = data.orders; state.version = data.version;
-  if (!document.getElementById("rows")) shell(); else listView();
+  const changed = state.who !== data.who;
+  state.who = data.who; tabWho.set(data.who); state.orders = data.orders; state.version = data.version;
+  if (changed || !document.getElementById("rows")) shell(); else listView();
   // Update the open order in place: what is being typed stays as it is.
   const row = state.order && state.orders.find((x) => x.id === state.order.id);
   if (row && row.updated > state.order.updated && state.view === String(row.num)) {
@@ -400,7 +409,11 @@ function login(message) {
     h("h1", {}, "طلبات YSA"), h("p", {}, message ?? "افتح الصفحة من رابطك الخاص، أو الصقو هون. بتعملها مرة وحدة على هالجهاز."), input, h("button.main", {}, "ادخل")));
 }
 async function enter(key) {
-  try { await post("login", { key }); } catch (e) { return login(e.code === 401 ? "هالرابط مو مزبوط. اطلبو من يزن." : e.message); }
+  let who;
+  try { ({ who } = await post("login", { key })); } catch (e) { return login(e.code === 401 ? "هالرابط مو مزبوط. اطلبو من يزن." : e.message); }
+  store.set("who", who);
+  tabWho.set(who);
+  Object.assign(state, { who: null, order: null, q: "", tab: "mine", version: "" });
   await start();
 }
 async function start() {

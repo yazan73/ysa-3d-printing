@@ -100,6 +100,34 @@ test("an order goes from yousef to yazan and back without mixing with another", 
   expect([...yousef.errors, ...yazan.errors, ...pc.errors]).toEqual([]);
 });
 
+test("one browser holding both people never mixes them up", async ({ browser }) => {
+  const { page: z } = await open(browser, "yazan");
+  const y = await z.context().newPage();
+  await y.goto(`${app.url}/orders/#k=${TEST_KEYS.yousef}`);
+  await expect(y.getByRole("heading", { name: "أهلين يوسف" })).toBeVisible();
+  await y.getByRole("button", { name: "طلب جديد", exact: true }).click();
+  await y.getByLabel("اسم الزبون").fill("نادر");
+  await y.getByLabel(/شو بدو/).fill("ستاند واتساب");
+  await y.getByRole("button", { name: "ابعت الطلب" }).click();
+  await expect(y.locator("#info")).toContainText("الدور على يزن");
+
+  // yazan's older tab stays yazan, before and after a reload, and has the order in "your turn".
+  await z.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  for (const reload of [false, true]) {
+    if (reload) await z.reload();
+    await expect(z.getByRole("heading", { name: "أهلين يزن" })).toBeVisible();
+    await expect(z.locator(".tabs .mine")).toHaveAttribute("aria-pressed", "true");
+    await expect(z.locator(".card", { hasText: "نادر" }).getByRole("img", { name: "في جديد" })).toBeVisible();
+  }
+  await z.locator(".card", { hasText: "نادر" }).click();
+  await expect(z.locator("#info")).toContainText("دورك");
+  await expect(z.getByRole("button", { name: "ابعت التصميم ليوسف" })).toBeVisible();
+
+  // Opening the other link inside the same tab switches the whole page.
+  await z.evaluate((k) => { location.hash = "k=" + k; }, TEST_KEYS.yousef);
+  await expect(z.getByRole("heading", { name: "أهلين يوسف" })).toBeVisible();
+});
+
 test("orders are closed to everyone else, and two orders at once get two numbers", async ({ browser }) => {
   const stranger = await browser.newContext();
   expect((await stranger.request.get(`${app.url}/api/orders/list`)).status()).toBe(401);

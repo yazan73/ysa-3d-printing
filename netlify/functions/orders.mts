@@ -33,9 +33,14 @@ function whoIs(key: string): Who | null {
   }
   return null;
 }
-function cookie(req: Request) {
-  const hit = (req.headers.get("cookie") ?? "").split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`));
-  return hit ? hit.slice(COOKIE.length + 1) : "";
+// Each person has their own cookie, and each tab says who it is acting for. So one browser can
+// hold both people without a tab ever turning into the other person.
+function signedIn(req: Request): Who | null {
+  const jar = (req.headers.get("cookie") ?? "").split(/;\s*/);
+  const valid = (Object.keys(KEYS) as Who[]).filter((who) =>
+    jar.some((c) => c.startsWith(`${COOKIE}_${who}=`) && whoIs(c.slice(COOKIE.length + who.length + 2)) === who));
+  const wanted = req.headers.get("x-order-who");
+  return wanted ? (valid.find((who) => who === wanted) ?? null) : (valid[0] ?? null);
 }
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -86,11 +91,11 @@ export default async (req: Request, context: { deploy?: { context?: string } }) 
     const who = whoIs(key);
     if (!who) return fail(401, "key");
     return json({ who }, 200, {
-      "Set-Cookie": `${COOKIE}=${key}; Path=/api/orders; Max-Age=34000000; HttpOnly; Secure; SameSite=Strict`,
+      "Set-Cookie": `${COOKIE}_${who}=${key}; Path=/api/orders; Max-Age=34000000; HttpOnly; Secure; SameSite=Strict`,
     });
   }
 
-  const who = whoIs(cookie(req));
+  const who = signedIn(req);
   if (!who) return fail(401, "login");
 
   // Deploy previews get their own store, so trying things there never touches real orders.
