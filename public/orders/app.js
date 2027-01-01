@@ -95,6 +95,36 @@ async function api(path, opts = {}) {
 const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 /* ---------- files ---------- */
+// Print time and weight from a sliced Bambu Studio file (.gcode.3mf), summed over its plates.
+// A 3mf is a zip: only its index and one small entry are read. Resolves null when the file was never sliced.
+async function readSliced(file) {
+  const bytes = async (from, to) => new DataView(await file.slice(from, to).arrayBuffer());
+  const tailAt = Math.max(0, file.size - 65_557);
+  const tail = await bytes(tailAt, file.size);
+  let end = tail.byteLength - 22;
+  while (end >= 0 && tail.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < 0) return null;
+  const dirAt = tail.getUint32(end + 16, true);
+  const dir = await bytes(dirAt, dirAt + tail.getUint32(end + 12, true));
+  for (let p = 0; p + 46 <= dir.byteLength && dir.getUint32(p, true) === 0x02014b50;) {
+    const nameLen = dir.getUint16(p + 28, true);
+    const name = new TextDecoder().decode(new Uint8Array(dir.buffer, p + 46, nameLen));
+    if (name === "Metadata/slice_info.config") {
+      const at = dir.getUint32(p + 42, true), size = dir.getUint32(p + 20, true);
+      const local = await bytes(at, at + 30);
+      const from = at + 30 + local.getUint16(26, true) + local.getUint16(28, true);
+      let data = file.slice(from, from + size).stream();
+      if (dir.getUint16(p + 10, true) === 8) data = data.pipeThrough(new DecompressionStream("deflate-raw"));
+      const xml = new DOMParser().parseFromString(await new Response(data).text(), "text/xml");
+      const plates = [...xml.querySelectorAll("plate")];
+      const sum = (key) => plates.reduce((n, pl) => n + (parseFloat(pl.querySelector(`:scope > metadata[key="${key}"]`)?.getAttribute("value")) || 0), 0);
+      const seconds = sum("prediction"), grams = sum("weight");
+      return seconds && grams ? { seconds, grams: Math.round(grams * 100) / 100, plates: plates.length } : null;
+    }
+    p += 46 + nameLen + dir.getUint16(p + 30, true) + dir.getUint16(p + 32, true);
+  }
+  return null;
+}
 async function shrink(file, max, quality) {
   const url = URL.createObjectURL(file);
   try {
@@ -119,13 +149,14 @@ async function put(id, blob, name, type) {
   return { id, name, type, size: blob.size, parts };
 }
 // A picker keeps its own files. Uploads happen on send and are remembered, so a retry never sends one twice.
-function picker(onchange) {
+function picker(onfile) {
   const items = [];
   const chips = h("div.chips");
   const input = h("input", { type: "file", multiple: true, hidden: true, onchange() { add([...input.files]); input.value = ""; } });
   const button = h("button", { type: "button", onclick: () => input.click() }, "صور وملفات");
   function add(list) {
     for (const file of list) {
+      onfile?.(file); // before the size limit: a sliced file is often too big to send but can still be read
       if (file.size > MAX && !file.type.startsWith("image/")) { toast(`${file.name} كبير. الحد 17 ميغا، حط رابطو بالملاحظة.`); continue; }
       items.push({ file, url: file.type.startsWith("image/") ? URL.createObjectURL(file) : null });
     }
@@ -134,7 +165,6 @@ function picker(onchange) {
   function draw() {
     chips.replaceChildren(...items.map((it) => h("div.chip", {}, it.url && h("img", { src: it.url, alt: "" }), h("span", { dir: "auto" }, it.file.name),
       h("button", { type: "button", "aria-label": "شيل " + it.file.name, onclick() { items.splice(items.indexOf(it), 1); draw(); } }, "×"))));
-    onchange?.();
   }
   async function upload(progress) {
     const out = [];
@@ -295,7 +325,7 @@ function info(o) {
 function orderView(sent) {
   const o = state.order, box = document.getElementById("order");
   const draft = mine("draft:" + o.id);
-  const files = picker();
+  const files = picker((file) => calc?.read(file));
   const text = h("textarea", { id: "say", rows: 2, dir: "auto", placeholder: `ملاحظة على طلب ${o.customer}`, "aria-label": "ملاحظة", maxLength: 3000, value: store.get(draft, ""), oninput: () => store.set(draft, text.value || null) });
   const price = state.who === "yazan" ? h("input", { id: "price", inputMode: "decimal", dir: "ltr", autocomplete: "off" }) : null;
   const calc = price && calculator(price);
@@ -360,11 +390,28 @@ function calculator(price) {
     const total = Math.round(v(hours) * v(rh) + v(grams) * v(rg));
     if (!typedPrice) price.value = total || "";
   }
+  let typedFacts = false; // hours and grams typed by hand are only replaced when asked to
+  const note = h("p.sys", { role: "status" });
   for (const el of [hours, grams, rh, rg]) el.addEventListener("input", update);
+  for (const el of [hours, grams]) el.addEventListener("input", () => (typedFacts = true));
+  async function read(file, asked) {
+    if (!/\.3mf$/i.test(file.name)) return asked && (note.textContent = "اختار ملف 3mf.");
+    if (typedFacts && !asked) return;
+    const got = await readSliced(file).catch(() => null);
+    if (!got) return (note.textContent = `${file.name} مو مقطّع، فما فيه وقت ولا وزن. اكتبهن، أو اختار الملف المقطّع.`);
+    const m = Math.round(got.seconds / 60);
+    hours.value = `${Math.floor(m / 60)}:${pad(m % 60)}`;
+    grams.value = got.grams;
+    typedFacts = false;
+    note.textContent = `انقرو من ${file.name}${got.plates > 1 ? ` (مجموع ${got.plates} بليتات)` : ""}.`;
+    update();
+  }
+  const sliced = h("input", { type: "file", hidden: true, id: "sliced", onchange() { if (sliced.files[0]) read(sliced.files[0], true); sliced.value = ""; } });
   const box = h("div.stack", {},
-    h("div.calc", {}, h("label", {}, "ساعات الطباعة", hours), h("label", {}, "الغرامات", grams), h("label.wide", {}, "الكلفة بالليرة الجديدة", price),
+    h("div.calc", {}, h("label", {}, "ساعات الطباعة", hours), h("label", {}, "الغرامات", grams),
+      h("button.wide", { type: "button", onclick: () => sliced.click() }, "عبّيهن من الملف المقطّع"), sliced, note, h("label.wide", {}, "الكلفة بالليرة الجديدة", price),
       h("button.ghost.wide", { type: "button", onclick() { mine.hidden = !mine.hidden; } }, "أسعاري للحساب التلقائي")), mine);
-  return { box, hours, grams };
+  return { box, hours, grams, read };
 }
 
 /* ---------- sync + routing ---------- */

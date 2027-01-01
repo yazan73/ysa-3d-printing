@@ -1,4 +1,5 @@
 import { test, expect, type Browser } from "@playwright/test";
+import { deflateRawSync } from "node:zlib";
 import { startOrders, TEST_KEYS } from "./orders-server";
 
 let app: Awaited<ReturnType<typeof startOrders>>;
@@ -49,7 +50,7 @@ test("an order goes from yousef to yazan and back without mixing with another", 
   await expect(z.locator("#price")).toHaveValue("175");
   await z.locator("#say").fill("هي التصميم، خلّي الزبون يشوف الألوان");
   const big = Buffer.alloc(8_000_000, 7);
-  await z.locator("#order input[type=file]").setInputFiles([{ name: "medal.3mf", mimeType: "", buffer: big }, { name: "design.png", mimeType: "image/png", buffer: await (await import("node:fs/promises")).readFile(image) }]);
+  await z.locator("#order input[type=file][multiple]").setInputFiles([{ name: "medal.3mf", mimeType: "", buffer: big }, { name: "design.png", mimeType: "image/png", buffer: await (await import("node:fs/promises")).readFile(image) }]);
   await z.screenshot({ path: "shots/orders-reply.png", fullPage: true });
   await z.getByRole("button", { name: "ابعت التصميم ليوسف" }).click();
   await expect(z.locator("#info")).toContainText("الدور على يوسف");
@@ -130,6 +131,54 @@ test("one browser holding both people never mixes them up", async ({ browser }) 
   // Opening the other link inside the same tab switches the whole page.
   await z.evaluate((k) => { location.hash = "k=" + k; }, TEST_KEYS.yousef);
   await expect(z.getByRole("heading", { name: "أهلين يوسف" })).toBeVisible();
+});
+
+test("hours and grams alone can be added after the cost was sent", async ({ browser }) => {
+  const pc = { width: 1280, height: 700 };
+  const { page: y } = await open(browser, "yousef", pc);
+  await y.evaluate(() => fetch("/api/orders/order", { method: "POST", headers: { "X-Order-Who": "yousef" }, body: JSON.stringify({ id: "late-facts-1", customer: "لاحق", what: "ستاند" }) }));
+  const { page: z } = await open(browser, "yazan", pc);
+  await z.locator(".card", { hasText: "لاحق" }).click();
+  await z.getByLabel("الكلفة بالليرة الجديدة").fill("1,700");
+  await z.getByRole("button", { name: "ابعت التصميم ليوسف" }).click();
+  await expect(z.locator("#info")).toContainText("الدور على يوسف");
+  await y.reload();
+  await y.locator(".card", { hasText: "لاحق" }).click();
+  await expect(y.locator("#info")).toContainText("1,700");
+
+  await z.getByLabel("ساعات الطباعة").fill("3.5");
+  await z.getByLabel("الغرامات").fill("120");
+  await z.getByRole("button", { name: "ابعت ملاحظة بس" }).click();
+  await expect(z.locator("#feed")).toContainText("الوزن: 120 غرام");
+  await y.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(y.locator("#feed")).toContainText("وقت الطباعة: 3 س 30 د");
+  await expect(y.locator("#info")).toContainText("1,700");
+  await z.screenshot({ path: "shots/orders-late.png" });
+});
+
+// A minimal zip with one deflated entry, the way Bambu Studio stores slice_info.config.
+function threeMf(config: string) {
+  const name = Buffer.from("Metadata/slice_info.config"), raw = Buffer.from(config), data = deflateRawSync(raw);
+  const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(8, 8); local.writeUInt32LE(data.length, 18); local.writeUInt32LE(raw.length, 22); local.writeUInt16LE(name.length, 26);
+  const dir = Buffer.alloc(46); dir.writeUInt32LE(0x02014b50, 0); dir.writeUInt16LE(8, 10); dir.writeUInt32LE(data.length, 20); dir.writeUInt32LE(raw.length, 24); dir.writeUInt16LE(name.length, 28);
+  const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(1, 8); end.writeUInt16LE(1, 10); end.writeUInt32LE(46 + name.length, 12); end.writeUInt32LE(30 + name.length + data.length, 16);
+  return Buffer.concat([local, name, data, dir, name, end]);
+}
+
+test("hours and grams are read from a sliced 3mf", async ({ browser }) => {
+  const { page: z } = await open(browser, "yazan");
+  await z.evaluate(() => fetch("/api/orders/order", { method: "POST", headers: { "X-Order-Who": "yazan" }, body: JSON.stringify({ id: "sliced-order-1", customer: "مقطّع", what: "لوغو" }) }));
+  await z.reload();
+  await z.locator(".card", { hasText: "مقطّع" }).click();
+  const attach = z.locator("#order input[type=file][multiple]");
+  const plate = (s: number, g: number) => `<plate><metadata key="index" value="1"/><metadata key="prediction" value="${s}"/><metadata key="weight" value="${g}"/><filament id="1" used_g="5"/></plate>`;
+  await attach.setInputFiles({ name: "design.3mf", mimeType: "", buffer: threeMf("<config><header/></config>") });
+  await expect(z.locator(".calc p").first()).toContainText("مو مقطّع");
+  await expect(z.locator("#c-hours")).toHaveValue("");
+  await attach.setInputFiles({ name: "logo.gcode.3mf", mimeType: "", buffer: threeMf(`<?xml version="1.0"?><config>${plate(6780, 100.5)}${plate(7860, 53.27)}</config>`) });
+  await expect(z.locator("#c-hours")).toHaveValue("4:04");
+  await expect(z.locator("#c-grams")).toHaveValue("153.77");
+  await z.screenshot({ path: "shots/orders-sliced.png" });
 });
 
 test("orders are closed to everyone else, and two orders at once get two numbers", async ({ browser }) => {
