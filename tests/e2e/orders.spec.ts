@@ -41,18 +41,19 @@ test("an order goes from yousef to yazan and back without mixing with another", 
   await z.getByPlaceholder(/دوّر/).fill("احمد");
   await expect(z.locator(".card")).toHaveCount(1);
   await z.locator(".card").click();
-  await z.getByRole("button", { name: "احسبها" }).click();
-  await z.getByLabel("ساعات الطباعة").fill("2");
+  await z.getByRole("button", { name: "أسعاري للحساب التلقائي" }).click();
+  await z.getByLabel("ساعات الطباعة").fill("2:30");
   await z.getByLabel("سعر الساعة").fill("50");
   await z.getByLabel("الغرامات").fill("10");
   await z.getByLabel("سعر الغرام").fill("5");
-  await expect(z.locator("#price")).toHaveValue("150");
+  await expect(z.locator("#price")).toHaveValue("175");
   await z.locator("#say").fill("هي التصميم، خلّي الزبون يشوف الألوان");
   const big = Buffer.alloc(8_000_000, 7);
   await z.locator("#order input[type=file]").setInputFiles([{ name: "medal.3mf", mimeType: "", buffer: big }, { name: "design.png", mimeType: "image/png", buffer: await (await import("node:fs/promises")).readFile(image) }]);
   await z.screenshot({ path: "shots/orders-reply.png", fullPage: true });
   await z.getByRole("button", { name: "ابعت التصميم ليوسف" }).click();
   await expect(z.locator("#info")).toContainText("الدور على يوسف");
+  expect(decodeURIComponent((await z.getByRole("link", { name: /خبّر يوسف/ }).getAttribute("href"))!)).toContain("الوزن: 10 غرام");
 
   // The 3D file comes back whole, and stays private.
   const href = await z.locator("a.file").getAttribute("href");
@@ -64,7 +65,10 @@ test("an order goes from yousef to yazan and back without mixing with another", 
   const card = y.locator(".card", { hasText: "أحمد" });
   await expect(card.getByRole("img", { name: "في جديد" })).toBeVisible();
   await card.click();
-  await expect(y.locator("#feed")).toContainText("150 ليرة جديدة");
+  await expect(y.locator("#feed")).toContainText("175 ليرة جديدة");
+  await expect(y.locator("#feed")).toContainText("وقت الطباعة: 2 س 30 د");
+  await expect(y.locator("#feed")).toContainText("الوزن: 10 غرام");
+  await expect(y.locator("#order")).not.toContainText("سعر الساعة");
   await expect(y.getByRole("link", { name: /احكي مع الزبون/ })).toHaveAttribute("href", /wa\.me\/963912345678/);
   await y.screenshot({ path: "shots/orders-review.png", fullPage: true });
   await y.getByRole("button", { name: "بدو تعديل" }).click();
@@ -90,7 +94,7 @@ test("an order goes from yousef to yazan and back without mixing with another", 
   await z.getByRole("button", { name: "رجوع" }).click();
   await z.getByPlaceholder(/دوّر/).fill("سارة");
   await z.locator(".card").click();
-  await expect(z.locator("#feed")).not.toContainText("150");
+  await expect(z.locator("#feed")).not.toContainText("175");
   for (const p of [y, z]) expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   const pc = await open(browser, "yazan", { width: 1280, height: 760 });

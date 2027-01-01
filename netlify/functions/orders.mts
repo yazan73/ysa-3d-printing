@@ -6,9 +6,9 @@ import { getStore } from "@netlify/blobs";
 
 type Who = "yazan" | "yousef";
 type FileRef = { id: string; name: string; type: string; size: number; parts: number; t?: string };
-type Event = { id: string; by: Who; at: number; text?: string; files?: FileRef[]; price?: number; to?: string; edited?: boolean };
+type Event = { id: string; by: Who; at: number; text?: string; files?: FileRef[]; price?: number; hours?: number; grams?: number; to?: string; edited?: boolean };
 type Fields = { customer: string; phone: string; what: string; qty: string; due: string };
-type Order = Fields & { id: string; num: number; status: string; price: number | null; by: Who; at: number; updated: number; events: Event[] };
+type Order = Fields & { id: string; num: number; status: string; price: number | null; hours?: number; grams?: number; by: Who; at: number; updated: number; events: Event[] };
 
 const KEYS: Record<Who, string> = {
   yazan: "ad21984b470b7332a8d93831a11f47081294b21e26add05f85abe5a075b80339",
@@ -197,12 +197,15 @@ export default async (req: Request, context: { deploy?: { context?: string } }) 
   const sent = files(body.files);
   if (text) event.text = text;
   if (sent.length) event.files = sent;
-  if (typeof body.price === "number" && body.price >= 0 && body.price < 1e10) event.price = body.price;
+  for (const k of ["price", "hours", "grams"] as const) {
+    const v = body[k];
+    if (typeof v === "number" && v >= 0 && v < 1e10) event[k] = v;
+  }
   if (STATUSES.includes(body.to as string)) event.to = body.to as string;
   const edit = body.edit ? fields(body.edit as Record<string, unknown>) : null;
   if (edit && (!edit.customer || !edit.what)) return fail(400, "fields");
   if (edit) event.edited = true;
-  if (!text && !sent.length && event.price === undefined && !event.to && !edit) return fail(400, "empty");
+  if (!text && !sent.length && [event.price, event.hours, event.grams].every((v) => v === undefined) && !event.to && !edit) return fail(400, "empty");
 
   // Both people can write to one order at once: re-apply on top of the newest copy.
   for (let i = 0; i < 6; i++) {
@@ -215,7 +218,7 @@ export default async (req: Request, context: { deploy?: { context?: string } }) 
     order.events.push(event);
     order.updated = now;
     if (event.to) order.status = event.to;
-    if (event.price !== undefined) order.price = event.price;
+    for (const k of ["price", "hours", "grams"] as const) if (event[k] !== undefined) order[k] = event[k];
     const { modified } = await orders.setJSON(`o/${id}`, order, { onlyIfMatch: entry.etag });
     if (modified) return json(order);
   }

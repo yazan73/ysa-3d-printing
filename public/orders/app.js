@@ -52,6 +52,18 @@ function h(tag, props = {}, ...kids) {
 }
 const num = (n) => h("bdi.n.num", { dir: "ltr" }, "#" + n);
 const money = (n) => Number(n).toLocaleString("en-US") + " ليرة جديدة";
+// 2.5 hours -> "2 س 30 د"
+function printTime(hours) {
+  const m = Math.round(hours * 60);
+  return [m >= 60 && `${Math.floor(m / 60)} س`, m % 60 && `${m % 60} د`].filter(Boolean).join(" ") || "0 د";
+}
+const printFacts = (x) => [x.hours != null && `وقت الطباعة: ${printTime(x.hours)}`, x.grams != null && `الوزن: ${Number(x.grams).toLocaleString("en-US")} غرام`].filter(Boolean);
+// Arabic digits, 1,700 and 2:30 (hours:minutes) are all fine.
+function readNumber(text) {
+  const t = text.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g, ".").replace(/[,٬\s]/g, "");
+  const clock = t.match(/^(\d+):([0-5]?\d)$/);
+  return clock ? +clock[1] + clock[2] / 60 : t ? Number(t) : NaN;
+}
 const pad = (n) => String(n).padStart(2, "0");
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 function when(t) {
@@ -165,7 +177,7 @@ function waPhone(p) {
 function notice(o) {
   const s = STATUS[o.status];
   return [`طلب #${o.num} · ${o.customer}`, o.what.split("\n")[0].slice(0, 120), `${s.label}${s.turn ? `، الدور على ${NAMES[s.turn]}` : ""}`,
-    o.price != null && `الكلفة: ${money(o.price)}`, `${location.origin}/orders/#${o.num}`].filter(Boolean).join("\n");
+    o.price != null && `الكلفة: ${money(o.price)}`, ...printFacts(o), `${location.origin}/orders/#${o.num}`].filter(Boolean).join("\n");
 }
 const wa = (text, label, phone) => h("a.btn.wa", { href: waLink(text, phone), target: "_blank", rel: "noopener noreferrer" }, label);
 
@@ -264,10 +276,10 @@ function fileList(files) {
 }
 function eventView(e, first) {
   const line = first ? "فتح الطلب" : e.to ? STATUS[e.to].label : e.edited ? "عدّل تفاصيل الطلب" : "";
-  if (!e.text && !e.files?.length && e.price == null) return h("p.sys", {}, `${NAMES[e.by]}: ${line} · ${when(e.at)}`);
+  if (!e.text && !e.files?.length && e.price == null && !printFacts(e).length) return h("p.sys", {}, `${NAMES[e.by]}: ${line} · ${when(e.at)}`);
   return h("article.ev" + (e.by === state.who ? ".me" : ""), {},
     h("small", {}, [NAMES[e.by], line, when(e.at)].filter(Boolean).join(" · ")),
-    e.text && h("p", { dir: "auto" }, e.text), e.price != null && h("div.cost", {}, "الكلفة: " + money(e.price)), fileList(e.files ?? []));
+    e.text && h("p", { dir: "auto" }, e.text), e.price != null && h("div.cost", {}, "الكلفة: " + money(e.price)), printFacts(e).map((t) => h("div", {}, t)), fileList(e.files ?? []));
 }
 function info(o) {
   const s = STATUS[o.status], mine = s.turn === state.who;
@@ -277,7 +289,7 @@ function info(o) {
     h("div.pad.stack", {},
       h("p.brief", { dir: "auto" }, o.what),
       h("div.facts", {}, o.qty && h("span", {}, "العدد: ", h("b", { dir: "auto" }, o.qty)), o.due && h("span", {}, "التسليم: ", h("b", {}, due(o.due))),
-        o.price != null && h("span", {}, "الكلفة: ", h("b", {}, money(o.price))), o.phone && h("span", {}, "الزبون: ", h("bdi", { dir: "ltr" }, o.phone)))),
+        o.price != null && h("span", {}, "الكلفة: ", h("b", {}, money(o.price))), printFacts(o).map((t) => h("span", {}, t)), o.phone && h("span", {}, "الزبون: ", h("bdi", { dir: "ltr" }, o.phone)))),
   ];
 }
 function orderView(sent) {
@@ -285,16 +297,17 @@ function orderView(sent) {
   const draft = mine("draft:" + o.id);
   const files = picker();
   const text = h("textarea", { id: "say", rows: 2, dir: "auto", placeholder: `ملاحظة على طلب ${o.customer}`, "aria-label": "ملاحظة", maxLength: 3000, value: store.get(draft, ""), oninput: () => store.set(draft, text.value || null) });
-  const price = state.who === "yazan" ? h("input", { id: "price", inputMode: "decimal", dir: "ltr", "aria-label": "الكلفة بالليرة الجديدة", placeholder: "الكلفة بالليرة الجديدة" }) : null;
-  const digits = (v) => Number(v.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g, ".").replace(/[,٬\s]/g, ""));
+  const price = state.who === "yazan" ? h("input", { id: "price", inputMode: "decimal", dir: "ltr", autocomplete: "off" }) : null;
+  const calc = price && calculator(price);
+  const typed = () => Object.entries({ price, hours: calc?.hours, grams: calc?.grams }).filter(([, el]) => el?.value.trim());
 
   const send = (btn, to) => busy(btn, async (progress) => {
     const body = { id: uid(), from: state.order.status, to, text: text.value };
-    if (price?.value.trim()) {
-      body.price = digits(price.value);
-      if (!(body.price >= 0)) throw new Error("الكلفة لازم تكون رقم.");
+    for (const [k, el] of typed()) {
+      body[k] = readNumber(el.value);
+      if (!(body[k] >= 0)) { el.focus(); throw new Error({ price: "الكلفة لازم تكون رقم.", hours: "الساعات لازم تكون رقم، متل 2.5 أو 2:30.", grams: "الغرامات لازم تكون رقم." }[k]); }
     }
-    if (!to && !text.value.trim() && !files.count && body.price == null) { text.focus(); throw new Error("اكتب شي أو حط صورة أول."); }
+    if (!to && !text.value.trim() && !files.count && !typed().length) { text.focus(); throw new Error("اكتب شي أو حط صورة أول."); }
     if (to === "design" && state.order.status === "review" && !text.value.trim()) { text.focus(); throw new Error("اكتب شو بدو يعدّل الزبون."); }
     if (to === "review" && body.price == null && state.order.price == null) { price?.focus(); throw new Error("حط الكلفة قبل ما تبعتو."); }
     body.files = await files.upload(progress);
@@ -325,28 +338,33 @@ function orderView(sent) {
     h("div.say", {},
       o.status === "review" && state.who === "yousef" && wa(`مرحبا ${o.customer}، تصميمك صار جاهز. شوفو وخبرنا إذا مناسب أو بدك تعدّل شي.`, "احكي مع الزبون على واتساب", waPhone(o.phone)),
       text, files.chips,
-      h("div.row", {}, files.button, files.input, price && h("div.grow", {}, price), price && h("button.ghost", { type: "button", onclick() { calc.hidden = !calc.hidden; } }, "احسبها")),
-      price ? calculator(price) : "",
+      h("div.row", {}, files.button, files.input),
+      calc ? calc.box : "",
       h("div.row", {}, steps.map(step)),
       h("div.row", {}, more, h("div.grow", {}, all))));
-  const calc = box.querySelector(".calc");
   text.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files ?? [])]; if (f.length) { e.preventDefault(); files.add(f); } });
   listView();
   (matchMedia("(min-width:960px)").matches ? box : window).scrollTo(0, 0);
 }
-// Rates stay on yazan's device: this file and the repo are public.
+// Hours and grams go to yousef with the cost. The rates stay on yazan's device: this file and the repo are public.
 function calculator(price) {
   const rates = store.get("rates", {});
-  const f = (name, label, value = "") => h("label", {}, label, h("input", { name, inputMode: "decimal", dir: "ltr", value }));
-  const out = h("output");
-  const box = h("div.calc", { hidden: true, oninput() {
-    const v = (n) => parseFloat(box.querySelector(`[name=${n}]`).value) || 0;
-    store.set("rates", { h: v("rh"), g: v("rg") });
-    const total = Math.round(v("hours") * v("rh") + v("grams") * v("rg"));
-    out.textContent = total ? "المجموع: " + money(total) : "";
-    if (total) price.value = total;
-  } }, f("hours", "ساعات الطباعة"), f("grams", "الغرامات"), f("rh", "سعر الساعة", rates.h || ""), f("rg", "سعر الغرام", rates.g || ""), out);
-  return box;
+  const input = (name, value = "", placeholder = "") => h("input", { id: "c-" + name, dir: "ltr", inputMode: name === "hours" ? "text" : "decimal", autocomplete: "off", value, placeholder });
+  const hours = input("hours", "", "2.5 أو 2:30"), grams = input("grams"), rh = input("rh", rates.h || ""), rg = input("rg", rates.g || "");
+  const mine = h("div.calc", { hidden: true }, h("label", {}, "سعر الساعة", rh), h("label", {}, "سعر الغرام", rg), h("p.sys", {}, "بينحفظو على جهازك بس، ويوسف ما بيشوفهن."));
+  let typedPrice = false; // a cost typed by hand is never replaced
+  price.addEventListener("input", () => (typedPrice = !!price.value.trim()));
+  const v = (el) => readNumber(el.value) || 0;
+  function update() {
+    store.set("rates", { h: v(rh), g: v(rg) });
+    const total = Math.round(v(hours) * v(rh) + v(grams) * v(rg));
+    if (!typedPrice) price.value = total || "";
+  }
+  for (const el of [hours, grams, rh, rg]) el.addEventListener("input", update);
+  const box = h("div.stack", {},
+    h("div.calc", {}, h("label", {}, "ساعات الطباعة", hours), h("label", {}, "الغرامات", grams), h("label.wide", {}, "الكلفة بالليرة الجديدة", price),
+      h("button.ghost.wide", { type: "button", onclick() { mine.hidden = !mine.hidden; } }, "أسعاري للحساب التلقائي")), mine);
+  return { box, hours, grams };
 }
 
 /* ---------- sync + routing ---------- */
